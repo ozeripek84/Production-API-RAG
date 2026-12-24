@@ -86,8 +86,10 @@ column ran on its own machine, and the same setting took {{quality.summary.ms_co
 measurement: with the passages of an unrelated question almost nothing may stay right.
 
 **Quality gate.** On every change CI starts the containers, asks 26 of the questions and stops the change if fewer than
-17 of 20 are right or more than one answer is invented. The first run had 19 right; the gap is there because the
-same model can tip over in a few questions from one run to the next. [Pull request 1](https://github.com/ozeripek84/Production-API-RAG/pull/1)
+17 of 20 are right, if more than one answer is invented, or if the answers are worse than the stored ones beyond
+chance. [Evaluation-Dashboard-RAG](https://github.com/ozeripek84/Evaluation-Dashboard-RAG) counts and compares them.
+The first run had 19 right; the gap is there because the same model can tip over in a few questions from one run to
+the next. [Pull request 1](https://github.com/ozeripek84/Production-API-RAG/pull/1)
 shows the gate at work: it removes the special prompt format of the local model, which looks like a clean-up. All unit
 tests passed; the gate found {{gate_demo.summary.correct}} of {{gate_demo.summary.answerable}} right and
 {{gate_demo.summary.invented}} invented, and [CI turned red]({{gate_demo.run}}).

@@ -888,6 +888,7 @@ dependencies = [
 [package.dev-dependencies]
 dev = [
     { name = "pytest" },
+    { name = "rag-evalkit" },
     { name = "ruff" },
 ]
 
@@ -905,6 +906,7 @@ requires-dist = [
 [package.metadata.requires-dev]
 dev = [
     { name = "pytest", specifier = ">=9" },
+    { name = "rag-evalkit", git = "https://github.com/ozeripek84/Evaluation-Dashboard-RAG?rev=f1a5c9006895d91992a9009f8cc73eb1834bbee9" },
     { name = "ruff", specifier = ">=0.17" },
 ]
 
@@ -1182,6 +1184,11 @@ wheels = [
     { url = "https://files.pythonhosted.org/packages/26/16/4ac78656daf5b8882e19d779e85039bc70869a01ef8d855f9c7caf9d0319/pyyaml-6.0.5-cp315-cp315t-win_amd64.whl", hash = "sha256:0ca525bb8f626a083c253ec7ce5ab1df26e9452055511fab49b936b080a012fd", size = 163718, upload-time = "2026-12-15T00:32:38.68Z" },
     { url = "https://files.pythonhosted.org/packages/bb/39/75ea031221bd3a4529c1004e500591678965377152abb2c6fd6a6d8cbf26/pyyaml-6.0.5-cp315-cp315t-win_arm64.whl", hash = "sha256:36eb9133875df9c67a76d2896f6ca8bfd02202e7b1b133ded8986c585e7a02a3", size = 157506, upload-time = "2026-12-15T00:32:39.681Z" },
 ]
+
+[[package]]
+name = "rag-evalkit"
+version = "0.1.0"
+source = { git = "https://github.com/ozeripek84/Evaluation-Dashboard-RAG?rev=f1a5c9006895d91992a9009f8cc73eb1834bbee9#f1a5c9006895d91992a9009f8cc73eb1834bbee9" }
 
 [[package]]
 name = "requests"

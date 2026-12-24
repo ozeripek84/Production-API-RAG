@@ -1,13 +1,15 @@
 """Ask the running service the test questions, with the real model, and score what a reader receives.
 
 uv run python evals/quality.py                          all questions, then all again (cache)
-uv run python evals/quality.py --gate [--url URL]       every third question; exit code 1 below the floor
+uv run python evals/quality.py --gate [--url URL]       every third question; exit code 1 below the floor,
+                                                        or if worse than the stored answers beyond chance
 uv run python evals/quality.py --name shuffled          the damaged service of broken.py
 PIECE_WORDS=110 uv run python evals/quality.py --name pieces_110
 """
 
 import argparse
 import contextlib
+import json
 import os
 import platform
 import shutil
@@ -15,11 +17,12 @@ import subprocess
 import sys
 from datetime import UTC, datetime
 
-from common import ROOT, ask, get, is_correct, lines, median, p95, service, write
+from common import RESULTS, ROOT, ask, get, is_correct, lines, median, p95, service, write
+from rag_evalkit import gate, metrics
 
 # The first run of the gate had 19 of 20 right and none of 6 invented. Two answers fewer and one invention are
 # tolerated, because processors round differently and a small model can tip over; more than that is a regression.
-GATE = {"correct": 17, "invented": 1}
+AT_LEAST, AT_MOST = {"correct": 17}, {"invented": 1}
 
 
 def score(row: dict, reply: dict) -> dict:
@@ -37,20 +40,39 @@ def score(row: dict, reply: dict) -> dict:
     }
 
 
+def as_run(name: str, rows: list[dict]) -> dict:
+    """The rows as rag-evalkit reads them."""
+    renamed = [
+        {
+            "id": r["id"],
+            "answerable": r["answerable"],
+            "answered": r["status"] == "answered",
+            "correct": r["right"],
+        }
+        for r in rows
+    ]
+    return {"name": name, "set": "questions.jsonl", "rows": renamed}
+
+
+def counts(rows: list[dict]) -> dict:
+    counted = metrics.score(as_run("", rows)["rows"])
+    return {k: counted[k] for k in ("answerable", "correct", "wrong", "not_answered", "unanswerable", "invented")}
+
+
+def judge(rows: list[dict]) -> tuple[list[str], list[str]]:
+    """The report of the gate, and the reasons to stop the change."""
+    stored = json.loads((RESULTS / "quality.json").read_text(encoding="utf-8"))["rows"]
+    return gate.judge(as_run("now", rows), AT_LEAST, AT_MOST, as_run("the stored answers", stored))
+
+
 def summary(rows: list[dict], health: dict) -> dict:
-    yes, no = [r for r in rows if r["answerable"]], [r for r in rows if not r["answerable"]]
     wrote = [r for r in rows if r["usage"]["tokens_out"]]
     return {
         "date": datetime.now(UTC).date().isoformat(),
         "model": health["model"],
         "machine": f"{platform.system()} {platform.machine()}, {os.cpu_count()} cores",
         "pieces": health["pieces"],
-        "answerable": len(yes),
-        "correct": sum(r["right"] for r in yes),
-        "wrong": sum(r["status"] == "answered" and not r["right"] for r in yes),
-        "not_answered": sum(r["status"] != "answered" for r in yes),
-        "unanswerable": len(no),
-        "invented": sum(not r["right"] for r in no),
+        **counts(rows),
         "model_failed": sum(r["status"] in ("fallback", "partial", "error") for r in rows),
         "tokens_in_median": median([r["usage"]["tokens_in"] for r in wrote]),
         "tokens_out_median": median([r["usage"]["tokens_out"] for r in wrote]),
@@ -93,8 +115,11 @@ def main() -> None:
 
     s = result["summary"]
     print({k: v for k, v in s.items() if not isinstance(v, dict)})
-    if args.gate and (s["correct"] < GATE["correct"] or s["invented"] > GATE["invented"]):
-        sys.exit(f"Quality gate: at least {GATE['correct']} right and at most {GATE['invented']} invented are needed.")
+    if args.gate:
+        report, reasons = judge(rows)
+        print(*report, sep="\n")
+        if reasons:
+            sys.exit(f"Quality gate: {'; '.join(reasons)}")
 
 
 def photograph(page: str) -> None:

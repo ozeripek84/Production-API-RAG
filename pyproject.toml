@@ -22,7 +22,10 @@ Repository = "https://github.com/ozeripek84/Production-API-RAG"
 rag-api = "rag_api.cli:main"
 
 [dependency-groups]
-dev = ["pytest>=9", "ruff>=0.17"]
+dev = ["pytest>=9", "rag-evalkit", "ruff>=0.17"]
+
+[tool.uv.sources]
+rag-evalkit = { git = "https://github.com/ozeripek84/Evaluation-Dashboard-RAG", rev = "f1a5c9006895d91992a9009f8cc73eb1834bbee9" }
 
 [build-system]
 requires = ["hatchling"]
