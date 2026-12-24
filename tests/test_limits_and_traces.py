@@ -5,7 +5,7 @@ from rag_api.store import percentile, summary
 
 
 def test_rate_limit_rejects_and_says_when_to_come_back(start):
-    client = start(rate_burst=2, rate_per_minute=60)
+    client = start(rate_burst=2, rate_per_minute=0.001)  # no refill during the test, however slow the machine
     codes = [client.post("/ask", json={"question": "What is the fee?"}).status_code for _ in range(3)]
     assert codes == [200, 200, 429]
     refused = client.post("/ask/stream", json={"question": "What is the fee?"})

@@ -1,4 +1,4 @@
-import threading
+import time
 from concurrent.futures import ThreadPoolExecutor
 
 import pytest
@@ -59,7 +59,7 @@ def test_cache_ends_with_time_and_with_the_model(start, standin):
 
 
 def test_equal_questions_at_the_same_time_cost_one_call(start, standin):
-    standin.word_seconds = 0.02
+    standin.word_seconds = 0.05  # long enough for all five to arrive during the first answer
     client = start()
     with ThreadPoolExecutor(5) as pool:
         answers = list(pool.map(lambda _: ask(client), range(5)))
@@ -71,12 +71,11 @@ def test_equal_questions_at_the_same_time_cost_one_call(start, standin):
 @pytest.mark.parametrize(("mode", "reason"), [("error", "model_error"), ("hang", "model_slow")])
 def test_dead_model_gives_the_best_passage(start, standin, mode, reason):
     standin.mode = mode
-    client = start()
-    body = ask(client)
+    body = ask(start(model_seconds=1.0) if mode == "hang" else start())
     assert (body["status"], body["reason"], body["answer"]) == ("fallback", reason, FALLBACK)
     assert "£819" in body["claims"][0]["quotes"][0]
     standin.mode = "ok"
-    assert ask(client)["status"] == "answered"  # the fallback was not cached
+    assert ask(start())["status"] == "answered"  # the fallback was not cached
 
 
 def test_broken_stream_keeps_the_checked_sentence(start, standin):
@@ -88,22 +87,23 @@ def test_broken_stream_keeps_the_checked_sentence(start, standin):
 
 def test_failing_model_is_left_alone_and_tried_again(start, standin):
     standin.mode = "error"
-    client = start(failures_to_pause=2, pause_seconds=0.5)
+    client = start(failures_to_pause=2)
     reasons = [ask(client, f"What is fee number {n}?")["reason"] for n in range(4)]
     assert reasons == ["model_error", "model_error", "model_paused", "model_paused"]
     assert client.get("/health").json()["model_state"] == "paused"
     standin.mode = "ok"
-    threading.Event().wait(0.6)
+    client.app.state.service.breaker.clock = lambda: time.monotonic() + 31  # the pause of 30 s is over
     assert ask(client, "What is fee number 9?")["status"] == "answered"
     assert client.get("/health").json()["model_state"] == "in use"
 
 
 def test_full_queue_does_not_wait(start, standin):
+    client = start(model_queue=1, model_slots=1, queue_seconds=2.0, model_seconds=4.0)
+    ask(client)  # the set-up of the first call must not count as waiting
     standin.mode = "hang"
-    client = start(model_queue=1, model_slots=1, queue_seconds=0.5, model_seconds=1.0)
     with ThreadPoolExecutor(5) as pool:
         answers = list(pool.map(lambda n: ask(client, f"What is fee number {n}?"), range(5)))
-    at_once = [a for a in answers if a["usage"]["ms_total"] < 400]
+    at_once = [a for a in answers if a["usage"]["ms_total"] < 2000]
     assert [a["reason"] for a in at_once] == ["busy"] * 3
     waited, asked = sorted((a for a in answers if a not in at_once), key=lambda a: a["usage"]["ms_total"])
     assert (waited["reason"], asked["reason"]) == ("busy", "model_slow")

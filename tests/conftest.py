@@ -60,7 +60,9 @@ def settings(standin, tmp_path, monkeypatch) -> Settings:
         model="stand-in",
         base_url=f"{standin.url}/v1",
         database=tmp_path / "service.db",
-        model_seconds=1.0,
+        # Long, because the first call of an SDK spends half a second on set-up, and several on a busy machine.
+        # Tests of a hanging model set a short limit themselves.
+        model_seconds=30.0,
         rate_per_minute=6000,
         rate_burst=1000,
     )
