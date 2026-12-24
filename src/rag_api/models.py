@@ -117,6 +117,13 @@ class Claude:
         import anthropic
 
         self.name = settings.model_name
+        self.options = {}
+        if not settings.model:  # these options fit the default model; not every model accepts them
+            self.options = {
+                "output_config": {"effort": "low"},
+                "betas": ["server-side-fallback-2026-07-01"],
+                "fallbacks": "default",
+            }
         self.client = anthropic.AsyncAnthropic(timeout=settings.model_seconds + 5, max_retries=1)
 
     def messages(self, question: str, sources: list[str]) -> list[dict]:
@@ -129,9 +136,7 @@ class Claude:
             max_tokens=4000,
             system=SYSTEM,
             messages=self.messages(question, sources),
-            output_config={"effort": "low"},
-            betas=["server-side-fallback-2026-07-01"],
-            fallbacks="default",
+            **self.options,
         ) as stream:
             async for text in stream.text_stream:
                 draft.written = draft.answer = draft.answer + text

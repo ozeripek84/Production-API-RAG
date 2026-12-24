@@ -15,8 +15,9 @@ from datetime import UTC, datetime
 
 from common import ask, get, is_correct, lines, median, p95, service, write
 
-# The gate fails when two answers more than this are wrong, or two more are invented (see README, "Quality gate").
-GATE = {"correct": 0, "invented": 6}
+# The first run of the gate had 19 of 20 right and none of 6 invented. Two answers fewer and one invention are
+# tolerated, because processors round differently and a small model can tip over; more than that is a regression.
+GATE = {"correct": 17, "invented": 1}
 
 
 def score(row: dict, reply: dict) -> dict:
