@@ -7,7 +7,7 @@ import re
 from collections.abc import AsyncIterator
 from dataclasses import dataclass, field
 
-from .config import Settings
+from .config import LOCAL_MODEL, Settings
 
 UNANSWERABLE = "UNANSWERABLE"
 SYSTEM = f"""You answer questions using only the numbered sources you are given.
@@ -38,11 +38,11 @@ class Chat:
     def __init__(self, settings: Settings) -> None:
         import openai
 
-        local = settings.provider == "local"
+        local = settings.provider == "ollama"
         self.name = settings.model_name
         self.client = openai.AsyncOpenAI(
             base_url=settings.base_url or ("http://127.0.0.1:11434/v1" if local else None),
-            api_key="local" if local else None,  # None: from OPENAI_API_KEY
+            api_key="none" if local else None,  # None: from OPENAI_API_KEY
             timeout=settings.model_seconds + 5,  # service.py keeps the real deadline
             max_retries=1,
         )
@@ -84,7 +84,13 @@ class Chat:
 
 
 class LocalOcc(Chat):
-    """OCC-RAG-0.6B through Ollama: its own prompt format, and it reasons before it answers."""
+    """OCC-RAG-0.6B through Ollama: its own prompt format, and it reasons before it answers.
+
+    Older Ollama versions (0.9) send the marks between the sections, newer ones (0.40) leave them out. Then the
+    answer is what follows the line that says ANSWERABLE.
+    """
+
+    ANSWER = re.compile(r"<\|answer_start\|>|^ANSWERABLE\s*\n", re.M)
 
     def messages(self, question: str, sources: list[str]) -> list[dict]:
         prompt = f"<|query_start|>{question}<|query_end|>\n" + "".join(
@@ -93,7 +99,8 @@ class LocalOcc(Chat):
         return [{"role": "user", "content": prompt}]
 
     def read(self, draft: Draft) -> None:
-        reasoning, _, draft.answer = draft.written.partition("<|answer_start|>")
+        reasoning, *answer = self.ANSWER.split(draft.written, maxsplit=1)
+        draft.answer = answer[0] if answer else ""
         reasoning = reasoning.partition("<|reasoning_start|>")[2].partition("<|reasoning_end|>")[0]
         draft.cited = sorted({int(n) for n in re.findall(r"<\|source_id\|>\s*(\d+)", reasoning)})
         draft.abstained = UNANSWERABLE in draft.written or "not enough information" in draft.answer.lower()
@@ -110,9 +117,7 @@ class Claude:
         import anthropic
 
         self.name = settings.model_name
-        self.client = anthropic.AsyncAnthropic(
-            base_url=settings.base_url or None, timeout=settings.model_seconds + 5, max_retries=1
-        )
+        self.client = anthropic.AsyncAnthropic(timeout=settings.model_seconds + 5, max_retries=1)
 
     def messages(self, question: str, sources: list[str]) -> list[dict]:
         return [{"role": "user", "content": numbered(question, sources)}]
@@ -145,4 +150,5 @@ def numbered(question: str, sources: list[str]) -> str:
 
 
 def connect(settings: Settings) -> Chat | Claude:
-    return {"local": LocalOcc, "openai": Chat, "claude": Claude}[settings.provider](settings)
+    local = LocalOcc if settings.model_name == LOCAL_MODEL else Chat  # any other Ollama model gets the plain prompt
+    return {"ollama": local, "openai": Chat, "anthropic": Claude}[settings.provider](settings)

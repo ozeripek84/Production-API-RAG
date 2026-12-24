@@ -13,7 +13,7 @@ import time
 import uuid
 from collections.abc import AsyncIterator
 
-from .config import Settings, cost
+from .config import Settings
 from .corpus import Chunk
 from .ground import claim, ground, sentences, source_of
 from .guard import Breaker
@@ -137,7 +137,7 @@ class Service:
                 "fallback": FALLBACK,
                 "not_found": NOT_FOUND,
             }.get(trace.status, "Something went wrong.")
-            trace.cost_usd = cost(trace.model, trace.tokens_in, trace.tokens_out)
+            trace.cost_usd = self.settings.cost(trace.tokens_in, trace.tokens_out)
             trace.ms_total = since(started)
             payload = {
                 "trace_id": trace.id,

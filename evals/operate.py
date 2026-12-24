@@ -23,7 +23,7 @@ NEVER = 1_000_000
 class StandIn:
     def __init__(self, url: str):
         self.url = url
-        self.env = {"LLM_PROVIDER": "openai", "LLM_MODEL": "stand-in", "LLM_BASE_URL": f"{url}/v1"}
+        self.env = {"LLM_PROVIDER": "openai", "LLM_MODEL": "stand-in", "OPENAI_BASE_URL": f"{url}/v1"}
         self.env |= {"OPENAI_API_KEY": "none"}
 
     def mode(self, name: str) -> None:

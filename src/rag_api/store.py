@@ -11,7 +11,7 @@ import time
 from collections import Counter
 from dataclasses import asdict, dataclass, field
 
-from .config import PRICES, Settings, cost
+from .config import Settings
 
 log = logging.getLogger(__name__)
 SCHEMA = """
@@ -133,12 +133,6 @@ def summary(traces: list[dict]) -> dict:
         "ms_first_sentence_p50": percentile([t["ms_first"] for t in new if t["ms_first"] is not None], 0.5),
         "tokens_per_question": {"in": round(tokens[0] / n), "out": round(tokens[1] / n)} if n else None,
         "cost_per_question_usd": statistics.fmean(costs) if costs and None not in costs else None,
-        # Token counts differ between models, so this is an estimate and is labelled as one.
-        "same_tokens_at_list_price_usd": {
-            model: cost(model, *tokens) / n for model in PRICES if model.startswith("claude")
-        }
-        if n
-        else {},
     }
 
 

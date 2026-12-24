@@ -11,14 +11,6 @@ load_dotenv()
 ROOT = Path(__file__).resolve().parents[2]
 LOCAL_MODEL = "grounded-occ"  # made from ./Modelfile
 
-# USD per million tokens (input, output), checked 2026-12-24. A model that is not listed has no known cost.
-PRICES = {
-    LOCAL_MODEL: (0.0, 0.0),
-    "claude-opus-5-6": (4.0, 20.0),
-    "claude-sonnet-5-6": (2.0, 10.0),
-    "claude-haiku-5-5": (0.1, 0.5),
-}
-
 
 def env(name: str, default):
     """A setting that is read when the settings are made; the default gives the type."""
@@ -33,9 +25,11 @@ class Settings:
     piece_words: int = env("PIECE_WORDS", 220)
     embed_threads: int = env("EMBED_THREADS", 0)  # 0: all cores
 
-    provider: str = env("LLM_PROVIDER", "local")  # local | openai | claude
+    provider: str = env("LLM_PROVIDER", "ollama")  # ollama | openai (and everything compatible) | anthropic
     model: str = env("LLM_MODEL", "")
-    base_url: str = env("LLM_BASE_URL", "")
+    base_url: str = env("OPENAI_BASE_URL", "")
+    price_in: float = env("PRICE_IN", 0.0)  # USD per million tokens, for the cost in traces and dashboard
+    price_out: float = env("PRICE_OUT", 0.0)
 
     model_seconds: float = env("MODEL_SECONDS", 60.0)  # for writing one answer
     model_slots: int = env("MODEL_SLOTS", 1)  # answers written at the same time
@@ -54,9 +48,10 @@ class Settings:
 
     @property
     def model_name(self) -> str:
-        return self.model or {"local": LOCAL_MODEL, "claude": "claude-opus-5-6"}.get(self.provider, "")
+        return self.model or {"ollama": LOCAL_MODEL, "anthropic": "claude-opus-5-6"}.get(self.provider, "")
 
-
-def cost(model: str, tokens_in: int, tokens_out: int) -> float | None:
-    price = PRICES.get(model)
-    return None if price is None else (tokens_in * price[0] + tokens_out * price[1]) / 1e6
+    def cost(self, tokens_in: int, tokens_out: int) -> float | None:
+        """None: unknown, because a hosted model is used and nobody has entered its prices."""
+        if self.provider != "ollama" and not (self.price_in or self.price_out):
+            return None
+        return (tokens_in * self.price_in + tokens_out * self.price_out) / 1e6

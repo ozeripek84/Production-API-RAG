@@ -21,6 +21,13 @@ def test_only_the_answer_section_is_the_answer():
     assert read(WRITTEN[:150]).answer == ""
 
 
+def test_a_server_that_leaves_out_the_marks():
+    written = "Source 2 states it.\n\nANSWERABLE\n\nThe fee is £819."
+    assert read(written).answer.strip() == "The fee is £819."
+    assert read(written[:25]).answer == ""
+    assert read(written.replace("ANSWERABLE", "UNANSWERABLE")).abstained
+
+
 def test_the_model_can_abstain_or_never_come_to_an_answer():
     assert read(WRITTEN.replace("ANSWERABLE", "UNANSWERABLE")).abstained
     looping = read("The question asks asks asks asks")

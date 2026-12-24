@@ -79,13 +79,12 @@ const money = x => x == null ? "unknown" : x === 0 ? "$0" : `$${x.toPrecision(2)
 const NAMES = { answered: "Checked answer", not_found: "“Not found”", partial: "Answer broke off", fallback: "Best passage instead", error: "Error" };
 
 function tiles(s) {
-  const q = s.quality, list = s.same_tokens_at_list_price_usd;
+  const q = s.quality, t = s.tokens_per_question;
   $("tiles").replaceChildren();
   for (const [label, value, note] of [
     ["Questions", s.questions.toLocaleString("en"), `${s.rejected} more were over the rate limit`],
     ["95% are faster than", time(s.ms.all.p95), `new questions ${time(s.ms.new.p95)}, from the cache ${time(s.ms.from_cache.p95)}`],
-    ["Cost per question", money(s.cost_per_question_usd), list["claude-opus-5-6"] == null ? ""
-      : `estimate for the same tokens: Opus 5.6 ${money(list["claude-opus-5-6"])}, Haiku 5.5 ${money(list["claude-haiku-5-5"])}`],
+    ["Cost per question", money(s.cost_per_question_usd), t ? `${t.in} tokens read and ${t.out} written on average` : ""],
     ["Reused answers", share(s.cache_hit_rate), "from the cache or shared"],
     ["Model failed", share(s.not_served_by_model_rate), "the reader got a passage or part of an answer"],
     ["Quality", q ? `${q.correct} of ${q.answerable}` : "not measured", q ? `right in the last test run, ${q.invented} of ${q.unanswerable} invented` : ""],

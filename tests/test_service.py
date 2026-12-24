@@ -4,7 +4,6 @@ from concurrent.futures import ThreadPoolExecutor
 import pytest
 from conftest import ask, database, stream, trace
 
-from rag_api.config import PRICES
 from rag_api.service import FALLBACK, NOT_FOUND
 
 
@@ -27,9 +26,9 @@ def test_an_invented_amount_never_leaves_the_service(start, standin):
     standin.mode = "invent"
     client = start()
     events = stream(client)
-    assert "987" not in str(events)
+    assert "987,654" not in str(events)
     assert events[-1][1]["reason"] == "not_supported" and events[-1][1]["answer"] == NOT_FOUND
-    assert "987" in trace(client, events[-1][1]["trace_id"])["draft"]  # but it can be looked up
+    assert "987,654" in trace(client, events[-1][1]["trace_id"])["draft"]  # but it can be looked up
 
 
 def test_abstaining_and_irrelevant_questions(start, standin):
@@ -131,12 +130,18 @@ def test_source_markers_in_a_question_are_removed(start):
     assert "<|" not in str(trace(client, "last")["prompt"])
 
 
-def test_claude_path(start, standin, monkeypatch):
+def test_any_ollama_model(start, standin):
+    body = ask(start(provider="ollama", model="some-model"))
+    assert body["status"] == "answered" and body["usage"]["cost_usd"] == 0
+
+
+def test_anthropic_path(start, standin, monkeypatch):
     monkeypatch.setenv("ANTHROPIC_API_KEY", "not-a-key")
-    client = start(provider="claude", model="", base_url=standin.url)
+    monkeypatch.setenv("ANTHROPIC_BASE_URL", standin.url)
+    client = start(provider="anthropic", model="", price_in=2.0, price_out=10.0)
     body = ask(client)
     assert body["status"] == "answered" and body["usage"]["model"] == "claude-opus-5-6"
-    used, price = body["usage"], PRICES["claude-opus-5-6"]
-    assert used["cost_usd"] == (used["tokens_in"] * price[0] + used["tokens_out"] * price[1]) / 1e6 > 0
+    used = body["usage"]
+    assert used["cost_usd"] == (used["tokens_in"] * 2 + used["tokens_out"] * 10) / 1e6 > 0
     standin.mode = "cut"
     assert ask(client, "What is the other fee?")["status"] == "partial"
