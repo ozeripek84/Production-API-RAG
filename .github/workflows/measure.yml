@@ -40,10 +40,12 @@ jobs:
         run: |
           docker compose run --detach --publish 11434:11434 model
           timeout 600 sh -c 'until curl -fs localhost:11434/api/tags | grep -q grounded-occ; do sleep 3; done'
-      - run: uv run python evals/quality.py --name ${{ matrix.name }}
+      - run: mkdir -p docs && uv run python evals/quality.py --name ${{ matrix.name }}
         env:
           PIECE_WORDS: ${{ matrix.words }}
       - uses: actions/upload-artifact@v7
         with:
           name: ${{ matrix.name }}
-          path: evals/results/${{ matrix.name }}.json
+          path: |
+            evals/results/${{ matrix.name }}.json
+            docs/dashboard.png

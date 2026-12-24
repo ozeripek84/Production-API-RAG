@@ -1,0 +1,20 @@
+{
+ "pull_request": 1,
+ "run": "https://github.com/ozeripek84/Production-API-RAG/actions/runs/51619655419",
+ "unit_tests": "passed",
+ "summary": {
+  "date": "2026-12-24",
+  "model": "grounded-occ",
+  "machine": "Linux x86_64, 4 cores",
+  "pieces": 365,
+  "answerable": 20,
+  "correct": 9,
+  "wrong": 6,
+  "not_answered": 5,
+  "unanswerable": 6,
+  "invented": 3,
+  "model_failed": 1,
+  "tokens_in_median": 1002,
+  "tokens_out_median": 345
+ }
+}

@@ -8,7 +8,7 @@ RUN uv sync --locked --no-install-project
 
 COPY src ./src
 COPY data ./data
-COPY evals/results ./evals/results
+COPY evals/results/quality.json ./evals/results/
 RUN uv sync --locked
 
 # The two search models (56 MB) and the vectors are part of the image, so a container starts without a network.

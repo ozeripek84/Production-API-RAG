@@ -10,10 +10,12 @@ import argparse
 import contextlib
 import os
 import platform
+import shutil
+import subprocess
 import sys
 from datetime import UTC, datetime
 
-from common import ask, get, is_correct, lines, median, p95, service, write
+from common import ROOT, ask, get, is_correct, lines, median, p95, service, write
 
 # The first run of the gate had 19 of 20 right and none of 6 invented. Two answers fewer and one invention are
 # tolerated, because processors round differently and a small model can tip over; more than that is a regression.
@@ -81,16 +83,25 @@ def main() -> None:
                 flush=True,
             )
         result = {"summary": summary(rows, health), "rows": rows}
+        if not args.gate:
+            write(f"{args.name}.json", result)
         if args.name == "quality" and not args.gate:
             again = [ask(url, row["question"]) for row in questions]
             result["second_time"] = second_time(rows, again, get(f"{url}/stats"))
+            write("quality.json", result)
+            photograph(f"{url}/dashboard")
 
     s = result["summary"]
     print({k: v for k, v in s.items() if not isinstance(v, dict)})
-    if not args.gate:
-        write(f"{args.name}.json", result)
-    elif s["correct"] < GATE["correct"] or s["invented"] > GATE["invented"]:
+    if args.gate and (s["correct"] < GATE["correct"] or s["invented"] > GATE["invented"]):
         sys.exit(f"Quality gate: at least {GATE['correct']} right and at most {GATE['invented']} invented are needed.")
+
+
+def photograph(page: str) -> None:
+    """The dashboard after this run, for the README, if there is a Chrome."""
+    if chrome := shutil.which("google-chrome"):
+        options = ["--headless=new", "--window-size=1200,1180", "--virtual-time-budget=5000", "--hide-scrollbars"]
+        subprocess.run([chrome, *options, f"--screenshot={ROOT / 'docs' / 'dashboard.png'}", page], check=True)
 
 
 def second_time(rows: list[dict], again: list[dict], stats: dict) -> dict:
