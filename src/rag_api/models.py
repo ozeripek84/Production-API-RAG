@@ -7,7 +7,7 @@ import re
 from collections.abc import AsyncIterator
 from dataclasses import dataclass, field
 
-from .config import LOCAL_MODEL, Settings
+from .config import Settings
 
 UNANSWERABLE = "UNANSWERABLE"
 SYSTEM = f"""You answer questions using only the numbered sources you are given.
@@ -155,5 +155,4 @@ def numbered(question: str, sources: list[str]) -> str:
 
 
 def connect(settings: Settings) -> Chat | Claude:
-    local = LocalOcc if settings.model_name == LOCAL_MODEL else Chat  # any other Ollama model gets the plain prompt
-    return {"ollama": local, "openai": Chat, "anthropic": Claude}[settings.provider](settings)
+    return {"ollama": Chat, "openai": Chat, "anthropic": Claude}[settings.provider](settings)
