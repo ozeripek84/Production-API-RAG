@@ -1,4 +1,4 @@
-from conftest import ask, trace
+from conftest import ask, database, trace
 
 from rag_api.guard import RateLimit
 from rag_api.store import percentile, summary
@@ -56,7 +56,7 @@ def test_old_traces_are_deleted(start):
     client = start(trace_days=0.0)
     ask(client, "What is the first fee?")
     ask(client, "What is the second fee?")
-    count = client.app.state.service.store.db.execute("SELECT count(*) FROM traces").fetchone()[0]
+    count = database(client).db.execute("SELECT count(*) FROM traces").fetchone()[0]
     assert count == 1
 
 

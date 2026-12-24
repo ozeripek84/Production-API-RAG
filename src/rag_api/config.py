@@ -37,9 +37,10 @@ class Settings:
     model: str = env("LLM_MODEL", "")
     base_url: str = env("LLM_BASE_URL", "")
 
-    model_seconds: float = env("MODEL_SECONDS", 60.0)  # for one answer, waiting in the queue included
+    model_seconds: float = env("MODEL_SECONDS", 60.0)  # for writing one answer
     model_slots: int = env("MODEL_SLOTS", 1)  # answers written at the same time
-    model_queue: int = env("MODEL_QUEUE", 8)  # questions that may wait for a slot
+    model_queue: int = env("MODEL_QUEUE", 8)  # questions that may wait for a slot ...
+    queue_seconds: float = env("QUEUE_SECONDS", 30.0)  # ... for this long
     failures_to_pause: int = env("FAILURES_TO_PAUSE", 3)  # in a row; then the model is left alone ...
     pause_seconds: float = env("PAUSE_SECONDS", 30.0)  # ... for this long
 

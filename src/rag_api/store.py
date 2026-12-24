@@ -55,7 +55,7 @@ class Store:
         settings.database.parent.mkdir(parents=True, exist_ok=True)
         self.keep = settings.trace_days * 86400
         self.fresh = settings.answer_hours * 3600
-        self.db = sqlite3.connect(settings.database, check_same_thread=False, isolation_level=None)
+        self.db = sqlite3.connect(settings.database, isolation_level=None)  # refuses to be used by a second thread
         self.db.executescript(SCHEMA)
 
     def cached(self, key: str) -> dict | None:

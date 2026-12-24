@@ -163,13 +163,19 @@ class Service:
         if self.waiting >= self.settings.model_queue + self.settings.model_slots:
             return self._fall_back(job, chunks[0], claims, "busy")
 
-        draft, checked, in_slot = Draft(), 0, False
         self.waiting += 1
         try:
-            async with asyncio.timeout(self.settings.model_seconds), self.slots:
-                in_slot = True
-                trace.ms_queue = round(since(started) - trace.ms_search, 1)
-                trace.prompt = self.model.messages(trace.question, texts)
+            async with asyncio.timeout(self.settings.queue_seconds):
+                await self.slots.acquire()
+        except TimeoutError:
+            self.waiting -= 1
+            return self._fall_back(job, chunks[0], claims, "busy")
+
+        trace.ms_queue = round(since(started) - trace.ms_search, 1)
+        trace.prompt = self.model.messages(trace.question, texts)
+        draft, checked = Draft(), 0
+        try:
+            async with asyncio.timeout(self.settings.model_seconds):
                 async for draft in self.model.draft(trace.question, texts):  # noqa: B007
                     if draft.abstained:
                         continue
@@ -180,13 +186,12 @@ class Service:
                     self._check(job, sentences(draft.answer)[checked:], chunks, claims, draft, started)
             self.breaker.succeeded()
         except Exception as error:
+            self.breaker.failed()
             trace.error = f"{type(error).__name__}: {error}"[:300]
-            if in_slot:
-                self.breaker.failed()
-            timed_out = isinstance(error, TimeoutError)
-            reason = ("model_slow" if in_slot else "busy") if timed_out else "model_error"
+            reason = "model_slow" if isinstance(error, TimeoutError) else "model_error"
             return self._fall_back(job, chunks[0], claims, reason)
         finally:
+            self.slots.release()
             self.waiting -= 1
             trace.draft, trace.tokens_in, trace.tokens_out = draft.answer, draft.tokens_in, draft.tokens_out
         if claims:

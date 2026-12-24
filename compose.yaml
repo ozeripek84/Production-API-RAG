@@ -25,6 +25,8 @@ services:
     image: production-rag-api
     environment:
       LLM_BASE_URL: http://model:11434/v1
+      RATE_PER_MINUTE: ${RATE_PER_MINUTE:-30}
+      RATE_BURST: ${RATE_BURST:-10}
     ports:
       - "127.0.0.1:8000:8000"
     volumes:

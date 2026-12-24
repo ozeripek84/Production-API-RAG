@@ -52,7 +52,8 @@ def create_app(settings: Settings | None = None, search=None, model=None) -> Fas
     app = FastAPI(title="Production-API-RAG", lifespan=lifespan)
     limit = RateLimit(settings.rate_per_minute, settings.rate_burst)
 
-    def within_limit(request: Request) -> None:
+    # "async" matters: a plain function would run in another thread and write to the store at the same time.
+    async def within_limit(request: Request) -> None:
         wait = limit.wait(request.client.host if request.client else "")
         if wait:
             request.app.state.service.store.write(Trace(uuid.uuid4().hex[:12], "", status="rejected"))

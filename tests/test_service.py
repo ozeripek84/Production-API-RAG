@@ -2,7 +2,7 @@ import threading
 from concurrent.futures import ThreadPoolExecutor
 
 import pytest
-from conftest import ask, stream, trace
+from conftest import ask, database, stream, trace
 
 from rag_api.config import PRICES
 from rag_api.service import FALLBACK, NOT_FOUND
@@ -101,12 +101,13 @@ def test_failing_model_is_left_alone_and_tried_again(start, standin):
 
 def test_full_queue_does_not_wait(start, standin):
     standin.mode = "hang"
-    client = start(model_queue=1, model_slots=1, model_seconds=0.6)
+    client = start(model_queue=1, model_slots=1, queue_seconds=0.5, model_seconds=1.0)
     with ThreadPoolExecutor(5) as pool:
         answers = list(pool.map(lambda n: ask(client, f"What is fee number {n}?"), range(5)))
-    at_once = [a for a in answers if a["usage"]["ms_total"] < 300]
-    assert [a["reason"] for a in at_once] == ["busy"] * 3  # one is in the slot and one waits, until the deadline
-    assert sorted(a["reason"] for a in answers if a not in at_once) == ["busy", "model_slow"]
+    at_once = [a for a in answers if a["usage"]["ms_total"] < 400]
+    assert [a["reason"] for a in at_once] == ["busy"] * 3
+    waited, asked = sorted((a for a in answers if a not in at_once), key=lambda a: a["usage"]["ms_total"])
+    assert (waited["reason"], asked["reason"]) == ("busy", "model_slow")
 
 
 def test_search_failure_is_an_error_not_a_wrong_answer(start):
@@ -120,7 +121,7 @@ def test_search_failure_is_an_error_not_a_wrong_answer(start):
 
 def test_broken_store_costs_the_trace_but_not_the_answer(start):
     client = start()
-    client.app.state.service.store.db.executescript("DROP TABLE answers; DROP TABLE traces")
+    database(client).db.executescript("DROP TABLE answers; DROP TABLE traces")
     assert ask(client)["status"] == "answered"
 
 

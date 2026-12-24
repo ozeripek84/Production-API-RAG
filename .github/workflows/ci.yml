@@ -15,16 +15,23 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - uses: astral-sh/setup-uv@v10.4.2
+      - uses: actions/cache@v6
+        with:
+          path: .cache/models
+          key: models-${{ hashFiles('src/rag_api/search.py') }}
       - run: uv sync --locked
       - run: uv run ruff check .
       - run: uv run ruff format --check .
       - run: uv run pytest -q
+      - name: The model fails, hangs, breaks off or invents, and readers come in crowds
+        run: uv run python evals/operate.py --check
 
   service:
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v10.4.2
       - uses: docker/setup-buildx-action@v4
       - uses: docker/build-push-action@v7
         with:
@@ -34,11 +41,13 @@ jobs:
           cache-from: type=gha
           cache-to: type=gha,mode=max
       - name: Start the service as the README says, and wait until both containers are healthy
-        run: docker compose up --detach --wait --wait-timeout 900 --no-build
+        run: RATE_PER_MINUTE=6000 docker compose up --detach --wait --wait-timeout 900 --no-build
       - name: One question, streamed
         run: |
           curl -fsN localhost:8000/ask/stream -H 'Content-Type: application/json' \
             -d '{"question": "How much is the healthcare surcharge per year for a Skilled Worker visa applicant?"}' | tee answer.txt
           grep -q '"status": "answered"' answer.txt
+      - name: Quality gate, 26 questions to the running containers with the real model
+        run: uv run python evals/quality.py --gate --url http://localhost:8000
       - if: failure()
         run: docker compose logs --tail 50

@@ -14,6 +14,7 @@ from standin import create_standin
 from rag_api.app import create_app
 from rag_api.config import Settings
 from rag_api.corpus import Chunk
+from rag_api.store import Store
 
 TEXTS = [
     "The standard fee is £819 per person. You must pay it online before you apply. Children pay the same.",
@@ -91,4 +92,9 @@ def stream(client, question: str = "What is the standard fee?") -> list[tuple[st
 
 
 def trace(client, trace_id: str) -> dict:
-    return client.app.state.service.store.trace(trace_id)
+    return database(client).trace(trace_id)
+
+
+def database(client) -> Store:
+    """A connection of our own: the one of the service belongs to its thread."""
+    return Store(client.app.state.service.settings)

@@ -1,0 +1,45 @@
+{
+ "paraphrases": 20,
+ "questions": 78,
+ "limits": {
+  "limit_80": {
+   "limit": 0.8,
+   "paraphrases_reused_rightly": 17,
+   "paraphrases_given_a_wrong_answer": 3,
+   "other_questions_given_a_wrong_answer": 29
+  },
+  "limit_85": {
+   "limit": 0.85,
+   "paraphrases_reused_rightly": 16,
+   "paraphrases_given_a_wrong_answer": 1,
+   "other_questions_given_a_wrong_answer": 15
+  },
+  "limit_90": {
+   "limit": 0.9,
+   "paraphrases_reused_rightly": 9,
+   "paraphrases_given_a_wrong_answer": 0,
+   "other_questions_given_a_wrong_answer": 8
+  },
+  "limit_95": {
+   "limit": 0.95,
+   "paraphrases_reused_rightly": 1,
+   "paraphrases_given_a_wrong_answer": 0,
+   "other_questions_given_a_wrong_answer": 0
+  },
+  "limit_98": {
+   "limit": 0.98,
+   "paraphrases_reused_rightly": 0,
+   "paraphrases_given_a_wrong_answer": 0,
+   "other_questions_given_a_wrong_answer": 0
+  }
+ },
+ "closest_different_pair": {
+  "similarity": 0.943,
+  "one": "What will the Dutch highly skilled migrant salary threshold be in 2027?",
+  "other": "What was the Dutch highly skilled migrant salary threshold in 2023?",
+  "answers": [
+   "Not in the documents: only the 2026 amounts are listed.",
+   "Not in the documents: only the 2026 amounts are listed."
+  ]
+ }
+}
