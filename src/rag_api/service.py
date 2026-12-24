@@ -193,7 +193,7 @@ class Service:
         finally:
             self.slots.release()
             self.waiting -= 1
-            trace.draft, trace.tokens_in, trace.tokens_out = draft.answer, draft.tokens_in, draft.tokens_out
+            trace.draft, trace.tokens_in, trace.tokens_out = draft.written, draft.tokens_in, draft.tokens_out
         if claims:
             trace.status = "answered"
         else:

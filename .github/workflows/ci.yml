@@ -47,6 +47,9 @@ jobs:
           curl -fsN localhost:8000/ask/stream -H 'Content-Type: application/json' \
             -d '{"question": "How much is the healthcare surcharge per year for a Skilled Worker visa applicant?"}' | tee answer.txt
           grep -q '"status": "answered"' answer.txt
+      - name: Its trace
+        if: always()
+        run: docker compose exec api uv run rag-api trace last
       - name: Quality gate, 26 questions to the running containers with the real model
         run: uv run python evals/quality.py --gate --url http://localhost:8000
       - if: failure()

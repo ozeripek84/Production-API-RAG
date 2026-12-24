@@ -24,6 +24,7 @@ class ModelError(RuntimeError):
 
 @dataclass
 class Draft:
+    written: str = ""  # everything, also the reasoning of a model that shows it
     answer: str = ""
     abstained: bool = False
     cited: list[int] = field(default_factory=list)  # 1-based positions in the source list, if the model says so
@@ -52,9 +53,9 @@ class Chat:
             {"role": "user", "content": numbered(question, sources)},
         ]
 
-    def read(self, text: str, draft: Draft) -> None:
-        """Update the draft from everything the model has written so far."""
-        draft.answer, draft.abstained = text, text.lstrip().startswith(UNANSWERABLE)
+    def read(self, draft: Draft) -> None:
+        """Find the answer in what the model has written so far."""
+        draft.answer, draft.abstained = draft.written, draft.written.lstrip().startswith(UNANSWERABLE)
 
     async def draft(self, question: str, sources: list[str]) -> AsyncIterator[Draft]:
         stream = await self.client.chat.completions.create(
@@ -63,22 +64,22 @@ class Chat:
             stream=True,
             stream_options={"include_usage": True},
         )
-        draft, text, ended = Draft(), "", None
+        draft, ended = Draft(), None
         async with stream:
             async for part in stream:
                 if part.usage:
                     draft.tokens_in, draft.tokens_out = part.usage.prompt_tokens, part.usage.completion_tokens
                 if part.choices:
-                    text += part.choices[0].delta.content or ""
+                    draft.written += part.choices[0].delta.content or ""
                     ended = part.choices[0].finish_reason or ended
-                    self.read(text, draft)
+                    self.read(draft)
                     yield draft
-        self.check(ended, text, draft)
+        self.check(ended, draft)
         yield draft
 
-    def check(self, ended: str | None, text: str, draft: Draft) -> None:
+    def check(self, ended: str | None, draft: Draft) -> None:
         # A connection that breaks in the middle looks like a normal end, except that no reason is given.
-        if ended != "stop" or not text.strip():
+        if ended != "stop" or not draft.written.strip():
             raise ModelError(f"no complete answer: {ended or 'the stream broke off'}")
 
 
@@ -91,15 +92,15 @@ class LocalOcc(Chat):
         )
         return [{"role": "user", "content": prompt}]
 
-    def read(self, text: str, draft: Draft) -> None:
-        reasoning, _, draft.answer = text.partition("<|answer_start|>")
+    def read(self, draft: Draft) -> None:
+        reasoning, _, draft.answer = draft.written.partition("<|answer_start|>")
         reasoning = reasoning.partition("<|reasoning_start|>")[2].partition("<|reasoning_end|>")[0]
         draft.cited = sorted({int(n) for n in re.findall(r"<\|source_id\|>\s*(\d+)", reasoning)})
-        draft.abstained = UNANSWERABLE in text or "not enough information" in draft.answer.lower()
+        draft.abstained = UNANSWERABLE in draft.written or "not enough information" in draft.answer.lower()
 
-    def check(self, ended: str | None, text: str, draft: Draft) -> None:
+    def check(self, ended: str | None, draft: Draft) -> None:
         if ended is None:
-            super().check(ended, text, draft)
+            super().check(ended, draft)
         if not draft.answer.strip():  # this model can loop until it runs out of tokens: no answer
             draft.abstained = True
 
@@ -128,7 +129,7 @@ class Claude:
             fallbacks="default",
         ) as stream:
             async for text in stream.text_stream:
-                draft.answer += text
+                draft.written = draft.answer = draft.answer + text
                 draft.abstained = draft.answer.lstrip().startswith(UNANSWERABLE)
                 yield draft
             final = await stream.get_final_message()
