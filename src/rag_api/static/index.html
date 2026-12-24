@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Ask the documents</title>
+<style>
+  :root { color-scheme: light dark; --page: light-dark(#f4f4f2, #111); --card: light-dark(#fff, #191919);
+    --ink: light-dark(#191919, #efefef); --quiet: light-dark(#5f5f5f, #a3a3a3); --line: light-dark(#dcdcd8, #333);
+    --act: light-dark(#1b64be, #6aabf1); }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--page); color: var(--ink); font: 1rem/1.55 system-ui, sans-serif; }
+  main { max-width: 44rem; margin: 0 auto; padding: 3rem 1.25rem; }
+  h1 { font-size: 1.6rem; margin: 0 0 .4rem; }
+  p { margin: 0 0 1rem; }
+  .quiet { color: var(--quiet); font-size: .9rem; }
+  a { color: var(--act); }
+  form { display: flex; gap: .5rem; margin: 1.5rem 0; }
+  input { flex: 1; min-width: 0; padding: .65rem .8rem; font: inherit; color: inherit; background: var(--card);
+    border: 1px solid var(--quiet); border-radius: 6px; }
+  button { padding: .65rem 1.1rem; font: inherit; font-weight: 600; border: 0; border-radius: 6px; cursor: pointer;
+    background: var(--act); color: var(--card); }
+  button:disabled { opacity: .55; cursor: progress; }
+  :focus-visible { outline: 3px solid var(--act); outline-offset: 2px; }
+  article { background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 1rem 1.15rem;
+    margin-bottom: .75rem; }
+  article p { margin: 0 0 .5rem; font-weight: 600; }
+  blockquote { margin: 0 0 .5rem; padding-left: .8rem; border-left: 3px solid var(--line); white-space: pre-line;
+    overflow-wrap: anywhere; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Ask the documents</h1>
+  <p class="quiet">Official pages about work visas in the UK, the Netherlands and the EU. A sentence appears here only
+    after the program has found it in a page. <a href="/dashboard">How the service is doing</a></p>
+  <form>
+    <input name="question" aria-label="Question" minlength="5" maxlength="500" required
+      value="How much is the healthcare surcharge per year for a Skilled Worker visa applicant?">
+    <button>Ask</button>
+  </form>
+  <p id="state" role="status" class="quiet"></p>
+  <section id="answer" aria-live="polite"></section>
+  <p id="note" class="quiet"></p>
+</main>
+<script>
+const $ = id => document.getElementById(id), form = document.querySelector("form");
+const add = (parent, tag, text) => { const e = document.createElement(tag); e.textContent = text; parent.append(e); return e; };
+
+const show = {
+  sources: d => { $("state").textContent = `Read ${d.sources.length} passages. Writing the answer…`; },
+  claim: d => {
+    const box = document.createElement("article");
+    if (d.text) add(box, "p", d.text);
+    d.quotes.forEach(q => add(box, "blockquote", q));
+    const from = add(box, "span", `${d.source.title}, copied on ${d.source.retrieved}. `); from.className = "quiet";
+    const link = add(from, "a", "Open the page"); link.href = d.source.url; link.rel = "noreferrer";
+    $("answer").append(box);
+  },
+  done: d => {
+    $("state").textContent = d.status === "answered" ? "" : d.answer;
+    const from = { hit: "from the cache", shared: "shared with an equal question", miss: "written now" }[d.usage.cache];
+    $("note").textContent = `${d.disclaimer} (${from}, ${(d.usage.ms_total / 1000).toFixed(2)} s, trace ${d.trace_id})`;
+  },
+};
+
+form.addEventListener("submit", async event => {
+  event.preventDefault();
+  const button = form.querySelector("button");
+  button.disabled = true; $("answer").replaceChildren(); $("note").textContent = ""; $("state").textContent = "Searching…";
+  try {
+    const reply = await fetch("/ask/stream", { method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ question: form.question.value }) });
+    if (!reply.ok) {
+      const { detail } = await reply.json();
+      throw new Error(typeof detail === "string" ? detail : "Please ask in 5 to 500 characters.");
+    }
+    const reader = reply.body.pipeThrough(new TextDecoderStream()).getReader();
+    let text = "";
+    for (let part; !(part = await reader.read()).done;) {
+      text += part.value;
+      const events = text.split("\n\n"); text = events.pop();
+      for (const e of events) {
+        const [name, data] = e.split("\n");
+        show[name.slice(7)](JSON.parse(data.slice(6)));
+      }
+    }
+  } catch (error) { $("state").textContent = error.message; }
+  button.disabled = false;
+});
+</script>
+</body>
+</html>

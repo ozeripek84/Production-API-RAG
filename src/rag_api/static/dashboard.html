@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Service dashboard</title>
+<style>
+  :root { color-scheme: light dark; --page: light-dark(#f4f4f2, #111); --card: light-dark(#fff, #191919);
+    --ink: light-dark(#191919, #efefef); --quiet: light-dark(#666, #9c9c9c); --line: light-dark(#e4e4e0, #333);
+    --model: light-dark(#257de0, #338ced); --cache: light-dark(#f47230, #e76624); }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--page); color: var(--ink); font: .95rem/1.5 system-ui, sans-serif; }
+  main { max-width: 68rem; margin: 0 auto; padding: 2rem 1.25rem 3rem; }
+  header { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; align-items: baseline; margin-bottom: 1.25rem; }
+  h1 { font-size: 1.4rem; margin: 0; }
+  h2 { font-size: 1rem; margin: 0 0 .15rem; }
+  .quiet { color: var(--quiet); font-size: .85rem; }
+  label { margin-bottom: 1rem; display: inline-block; }
+  select { font: inherit; color: inherit; background: var(--card); border: 1px solid var(--quiet); border-radius: 6px;
+    padding: .3rem .5rem; margin-left: .4rem; }
+  .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr)); gap: .75rem; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 1rem 1.1rem; }
+  .card + .card, .tiles + .card { margin-top: .75rem; }
+  .tiles .card { margin: 0; }
+  .value { font-size: 1.8rem; font-weight: 600; line-height: 1.25; }
+  .legend { display: flex; gap: 1.25rem; margin: .4rem 0; }
+  .legend i { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: .4rem; }
+  svg { display: block; width: 100%; height: auto; overflow: visible; }
+  svg text { fill: var(--quiet); font-size: 12px; }
+  .grid { stroke: var(--line); }
+  .dot { stroke: var(--card); stroke-width: 2; }
+  .hit { fill: transparent; } .hit:focus { outline: none; }
+  .hit:hover + .dot, .hit:focus + .dot { stroke: var(--ink); }
+  #tip { position: fixed; pointer-events: none; background: var(--card); border: 1px solid var(--quiet);
+    border-radius: 6px; padding: .4rem .6rem; font-size: .85rem; }
+  .bar { display: grid; grid-template-columns: 11rem 1fr; align-items: center; gap: .75rem; margin-top: .5rem; }
+  .bar div { display: flex; align-items: center; gap: .5rem; }
+  .bar i { display: block; height: 16px; min-width: 2px; border-radius: 0 4px 4px 0; background: var(--model); }
+  .scroll { overflow-x: auto; }
+  table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
+  th, td { text-align: left; padding: .35rem .75rem .35rem 0; border-top: 1px solid var(--line); white-space: nowrap; }
+  th { color: var(--quiet); font-weight: 500; border: 0; }
+  :focus-visible { outline: 3px solid var(--model); outline-offset: 2px; }
+</style>
+</head>
+<body>
+<main>
+  <header><h1>Service dashboard</h1><span id="health" class="quiet"></span></header>
+  <label>Period<select id="hours">
+    <option value="1">last hour</option><option value="24" selected>last 24 hours</option>
+    <option value="168">last 7 days</option></select></label>
+  <div id="tiles" class="tiles"></div>
+  <section class="card">
+    <h2>Time until the answer is complete</h2>
+    <div class="quiet">One dot per question, up to the latest 200. The scale is logarithmic.</div>
+    <div class="legend quiet"><span><i style="background:var(--model)"></i>new question</span>
+      <span><i style="background:var(--cache)"></i>reused answer</span></div>
+    <svg id="chart" viewBox="0 0 1000 260" role="img" aria-label="Time per question; the table below has the values"></svg>
+  </section>
+  <section class="card"><h2>What the readers got</h2><div id="outcomes"></div></section>
+  <section class="card"><h2>Latest questions</h2>
+    <div class="quiet">Without their text. <code>rag-api trace &lt;id&gt;</code> shows everything about one of them.</div>
+    <div class="scroll"><table id="latest"></table></div></section>
+  <div id="tip" hidden></div>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+const add = (parent, tag, text = "", attributes = {}) => {
+  const svg = parent.namespaceURI.endsWith("svg");
+  const e = svg ? document.createElementNS(parent.namespaceURI, tag) : document.createElement(tag);
+  e.textContent = text;
+  for (const [k, v] of Object.entries(attributes)) e.setAttribute(k, v);
+  parent.append(e); return e;
+};
+const time = ms => ms == null ? "–" : ms < 1000 ? `${ms < 10 ? ms : Math.round(ms)} ms` : `${(ms / 1000).toFixed(1)} s`;
+const share = x => x == null ? "–" : `${(100 * x).toFixed(1)}%`;
+const money = x => x == null ? "unknown" : x === 0 ? "$0" : `$${x.toPrecision(2)}`;
+const NAMES = { answered: "Checked answer", not_found: "“Not found”", partial: "Answer broke off", fallback: "Best passage instead", error: "Error" };
+
+function tiles(s) {
+  const q = s.quality, list = s.same_tokens_at_list_price_usd;
+  $("tiles").replaceChildren();
+  for (const [label, value, note] of [
+    ["Questions", s.questions.toLocaleString("en"), `${s.rejected} more were over the rate limit`],
+    ["95% are faster than", time(s.ms.all.p95), `new questions ${time(s.ms.new.p95)}, from the cache ${time(s.ms.from_cache.p95)}`],
+    ["Cost per question", money(s.cost_per_question_usd), list["claude-opus-5-6"] == null ? ""
+      : `estimate for the same tokens: Opus 5.6 ${money(list["claude-opus-5-6"])}, Haiku 5.5 ${money(list["claude-haiku-5-5"])}`],
+    ["Reused answers", share(s.cache_hit_rate), "from the cache or shared"],
+    ["Model failed", share(s.not_served_by_model_rate), "the reader got a passage or part of an answer"],
+    ["Quality", q ? `${q.correct} of ${q.answerable}` : "not measured", q ? `right in the last test run, ${q.invented} of ${q.unanswerable} invented` : ""],
+  ]) {
+    const card = add($("tiles"), "div", "", { class: "card" });
+    add(card, "div", label); add(card, "div", value, { class: "value" }); add(card, "div", note, { class: "quiet" });
+  }
+}
+
+function chart(rows) {
+  const svg = $("chart"), left = 52, right = 990, top = 10, bottom = 250;
+  svg.replaceChildren();
+  const ticks = [1, 10, 100, 1000, 10000, 100000].filter((t, i, all) => i === 0 || all[i - 1] < Math.max(10, ...rows.map(r => r.ms_total)));
+  const y = ms => bottom - (bottom - top) * Math.log10(Math.max(1, ms)) / Math.log10(ticks.at(-1));
+  for (const t of ticks) {
+    add(svg, "line", "", { class: "grid", x1: left, x2: right, y1: y(t), y2: y(t) });
+    add(svg, "text", time(t), { x: left - 8, y: y(t) + 4, "text-anchor": "end" });
+  }
+  rows.forEach((r, i) => {
+    const at = { cx: left + 12 + (right - left - 24) * (rows.length > 1 ? i / (rows.length - 1) : .5), cy: y(r.ms_total) };
+    const text = `${time(r.ms_total)} – ${NAMES[r.status]}, ${r.cache === "miss" ? "new question" : "reused"}, ${r.id}`;
+    const hit = add(svg, "circle", "", { ...at, r: 12, class: "hit", tabindex: 0, "aria-label": text });
+    add(svg, "circle", "", { ...at, r: 5, class: "dot", fill: r.cache === "miss" ? "var(--model)" : "var(--cache)", "pointer-events": "none" });
+    const tip = $("tip"), place = () => {
+      const box = hit.getBoundingClientRect();
+      tip.textContent = text; tip.hidden = false;
+      tip.style.left = `${Math.min(box.left, innerWidth - tip.offsetWidth - 8)}px`; tip.style.top = `${box.bottom + 6}px`;
+    };
+    for (const e of ["pointerenter", "focus"]) hit.addEventListener(e, place);
+    for (const e of ["pointerleave", "blur"]) hit.addEventListener(e, () => { tip.hidden = true; });
+  });
+}
+
+function outcomes(counts) {
+  $("outcomes").replaceChildren();
+  const most = Math.max(1, ...Object.values(counts));
+  for (const [key, name] of Object.entries(NAMES)) {
+    const row = add($("outcomes"), "div", "", { class: "bar" });
+    add(row, "span", name);
+    const bar = add(row, "div"), n = counts[key] ?? 0;
+    if (n) add(bar, "i", "", { style: `width:${90 * n / most}%` });
+    add(bar, "span", n);
+  }
+}
+
+function latest(rows) {
+  const table = $("latest"); table.replaceChildren();
+  const head = add(table, "tr");
+  for (const h of ["Trace", "At", "Result", "Reason", "Reused", "First sentence", "Complete", "Tokens in / out"]) add(head, "th", h);
+  for (const r of rows.slice(-25).reverse()) {
+    const row = add(table, "tr");
+    for (const v of [r.id, new Date(r.at * 1000).toLocaleTimeString(), NAMES[r.status], r.reason.replaceAll("_", " "),
+      r.cache === "miss" ? "" : r.cache, r.ms_first == null ? "" : time(r.ms_first), time(r.ms_total), `${r.tokens_in} / ${r.tokens_out}`]) add(row, "td", v);
+  }
+}
+
+async function refresh() {
+  try {
+    const [s, h] = await Promise.all([`/stats?hours=${$("hours").value}`, "/health"].map(async u => (await fetch(u)).json()));
+    const rows = s.latest.filter(r => r.status !== "rejected");
+    $("health").textContent = `${h.model} (${h.model_state}), ${h.documents} documents in ${h.pieces} pieces, copied on ${h.retrieved}`;
+    tiles(s); outcomes(s.outcomes); latest(rows);
+    if (!$("chart").contains(document.activeElement) && $("tip").hidden) chart(rows);
+  } catch { $("health").textContent = "The service does not answer."; }
+}
+$("hours").addEventListener("change", refresh);
+refresh(); setInterval(refresh, 5000);
+</script>
+</body>
+</html>

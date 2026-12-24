@@ -1,0 +1,20 @@
+# OCC-RAG-0.6B (MIT): a 0.6B model trained to answer only from supplied sources, or to abstain.
+# The template is the point of this file. Ollama's auto-detected one omits the `<|query_analysis_start|>`
+# cue from the model's own chat_template.jinja, and without it the model loops instead of answering.
+FROM hf.co/occ-ai/OCC-RAG-0.6B-GGUF:Q4_K_M
+TEMPLATE """<|im_start|>user
+{{ .Prompt }}<|im_end|>
+<|im_start|>assistant
+<think>
+
+</think>
+
+<|query_analysis_start|>
+"""
+PARAMETER temperature 0
+PARAMETER repeat_penalty 1.0
+PARAMETER num_ctx 6144
+PARAMETER num_predict 800
+PARAMETER stop <|answer_end|>
+PARAMETER stop <|im_end|>
+PARAMETER stop <|endoftext|>

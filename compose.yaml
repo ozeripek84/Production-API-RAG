@@ -1,0 +1,39 @@
+# docker compose up     then open http://localhost:8000
+services:
+  model:
+    image: ollama/ollama:0.40.25
+    volumes:
+      - models:/root/.ollama
+      - ./Modelfile:/Modelfile:ro
+    # The first start downloads the language model (434 MB).
+    entrypoint:
+      - /bin/sh
+      - -c
+      - |
+        ollama serve &
+        until ollama list > /dev/null 2>&1; do sleep 1; done
+        ollama show grounded-occ > /dev/null 2>&1 || ollama create grounded-occ -f /Modelfile
+        touch /tmp/ready
+        wait
+    healthcheck:
+      test: ["CMD", "test", "-f", "/tmp/ready"]
+      interval: 5s
+      retries: 120
+
+  api:
+    build: .
+    image: production-rag-api
+    environment:
+      LLM_BASE_URL: http://model:11434/v1
+    ports:
+      - "127.0.0.1:8000:8000"
+    volumes:
+      - var:/app/var
+    # Not "service_healthy": without the model the service already answers, with passages.
+    depends_on:
+      - model
+    restart: unless-stopped
+
+volumes:
+  models:
+  var:
