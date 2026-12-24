@@ -23,6 +23,7 @@ jobs:
       - run: uv run ruff check .
       - run: uv run ruff format --check .
       - run: uv run pytest -q
+      - run: uv run python evals/render_readme.py --check
       - name: The model fails, hangs, breaks off or invents, and readers come in crowds
         run: uv run python evals/operate.py --check
 

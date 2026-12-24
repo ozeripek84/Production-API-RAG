@@ -6,22 +6,22 @@
   "pieces": 545,
   "answerable": 58,
   "correct": 48,
-  "wrong": 4,
-  "not_answered": 6,
+  "wrong": 6,
+  "not_answered": 4,
   "unanswerable": 20,
   "invented": 0,
   "model_failed": 0,
-  "tokens_in_median": 658,
-  "tokens_out_median": 268,
+  "tokens_in_median": 654,
+  "tokens_out_median": 281,
   "ms_sources": {
-   "p50": 214.2
+   "p50": 367.3
   },
   "ms_first_sentence": {
-   "p50": 10016.4
+   "p50": 12193.3
   },
   "ms_complete": {
-   "p50": 10207.3,
-   "p95": 23146.9
+   "p50": 12442.9,
+   "p95": 26075.5
   }
  },
  "rows": [
@@ -31,20 +31,20 @@
    "status": "answered",
    "reason": "",
    "right": true,
-   "answer": "£41,700",
+   "answer": "£41,700 per year",
    "usage": {
     "cache": "miss",
     "model": "grounded-occ",
     "tokens_in": 646,
-    "tokens_out": 289,
+    "tokens_out": 285,
     "cost_usd": 0.0,
-    "ms_first": 11674.0,
-    "ms_total": 11674.0
+    "ms_first": 13644.8,
+    "ms_total": 13644.8
    },
    "seen_ms": {
-    "sources": 235.1,
-    "claim": 11704.3,
-    "done": 11704.3
+    "sources": 388.4,
+    "claim": 13681.2,
+    "done": 13681.3
    }
   },
   {
@@ -58,15 +58,15 @@
     "cache": "miss",
     "model": "grounded-occ",
     "tokens_in": 645,
-    "tokens_out": 183,
+    "tokens_out": 229,
     "cost_usd": 0.0,
-    "ms_first": 7464.4,
-    "ms_total": 7464.4
+    "ms_first": 10879.9,
+    "ms_total": 10879.9
    },
    "seen_ms": {
-    "sources": 202.4,
-    "claim": 7465.8,
-    "done": 7465.9
+    "sources": 367.3,
+    "claim": 10881.5,
+    "done": 10881.5
    }
   },
   {
@@ -80,15 +80,15 @@
     "cache": "miss",
     "model": "grounded-occ",
     "tokens_in": 679,
-    "tokens_out": 273,
+    "tokens_out": 293,
     "cost_usd": 0.0,
-    "ms_first": 10370.3,
-    "ms_total": 10370.3
+    "ms_first": 13171.3,
+    "ms_total": 13171.4
    },
    "seen_ms": {
-    "sources": 193.0,
-    "claim": 10371.7,
-    "done": 10371.8
+    "sources": 396.0,
+    "claim": 13173.1,
+    "done": 13173.1
    }
   },
   {
@@ -97,20 +97,20 @@
    "status": "answered",
    "reason": "",
    "right": true,
-   "answer": "£1,618 per person",
+   "answer": "£1,618",
    "usage": {
     "cache": "miss",
     "model": "grounded-occ",
     "tokens_in": 684,
-    "tokens_out": 279,
+    "tokens_out": 275,
     "cost_usd": 0.0,
-    "ms_first": 10704.4,
-    "ms_total": 10704.4
+    "ms_first": 13010.1,
+    "ms_total": 13010.1
    },
    "seen_ms": {
-    "sources": 242.7,
-    "claim": 10705.8,
-    "done": 10705.9
+    "sources": 364.0,
+    "claim": 13011.6,
+    "done": 13011.7
    }
   },
   {
@@ -124,15 +124,15 @@
     "cache": "miss",
     "model": "grounded-occ",
     "tokens_in": 683,
-    "tokens_out": 284,
+    "tokens_out": 287,
     "cost_usd": 0.0,
-    "ms_first": 10628.5,
-    "ms_total": 10628.5
+    "ms_first": 13049.7,
+    "ms_total": 13049.8
    },
    "seen_ms": {
-    "sources": 169.3,
-    "claim": 10629.8,
-    "done": 10629.9
+    "sources": 299.5,
+    "claim": 13051.3,
+    "done": 13051.3
    }
   },
   {
@@ -148,13 +148,13 @@
     "tokens_in": 675,
     "tokens_out": 293,
     "cost_usd": 0.0,
-    "ms_first": 10894.4,
-    "ms_total": 10894.4
+    "ms_first": 13051.0,
+    "ms_total": 13051.1
    },
    "seen_ms": {
-    "sources": 187.9,
-    "claim": 10895.8,
-    "done": 10895.9
+    "sources": 372.1,
+    "claim": 13052.7,
+    "done": 13052.7
    }
   },
   {
@@ -168,15 +168,15 @@
     "cache": "miss",
     "model": "grounded-occ",
     "tokens_in": 670,
-    "tokens_out": 217,
+    "tokens_out": 219,
     "cost_usd": 0.0,
-    "ms_first": 8732.3,
-    "ms_total": 8732.4
+    "ms_first": 10892.8,
+    "ms_total": 10892.9
    },
    "seen_ms": {
-    "sources": 206.6,
-    "claim": 8733.7,
-    "done": 8733.8
+    "sources": 323.1,
+    "claim": 10894.4,
+    "done": 10894.4
    }
   },
   {
@@ -190,15 +190,15 @@
     "cache": "miss",
     "model": "grounded-occ",
     "tokens_in": 585,
-    "tokens_out": 347,
+    "tokens_out": 401,
     "cost_usd": 0.0,
-    "ms_first": 11747.9,
-    "ms_total": 11748.0
+    "ms_first": 15401.7,
+    "ms_total": 15401.7
    },
    "seen_ms": {
-    "sources": 179.4,
-    "claim": 11749.4,
-    "done": 11749.4
+    "sources": 341.4,
+    "claim": 15403.1,
+    "done": 15403.2
    }
   },
   {
@@ -212,15 +212,15 @@
     "cache": "miss",
     "model": "grounded-occ",
     "tokens_in": 807,
-    "tokens_out": 416,
+    "tokens_out": 582,
     "cost_usd": 0.0,
-    "ms_first": 15947.0,
-    "ms_total": 15947.0
+    "ms_first": 25071.1,
+    "ms_total": 25071.1
    },
    "seen_ms": {
-    "sources": 195.4,
-    "claim": 15948.4,
-    "done": 15948.4
+    "sources": 368.9,
+    "claim": 25072.6,
+    "done": 25072.7
    }
   },
   {
@@ -234,15 +234,15 @@
     "cache": "miss",
     "model": "grounded-occ",
     "tokens_in": 734,
-    "tokens_out": 286,
+    "tokens_out": 398,
     "cost_usd": 0.0,
-    "ms_first": 11302.5,
-    "ms_total": 11302.6
+    "ms_first": 17318.6,
+    "ms_total": 17318.7
    },
    "seen_ms": {
-    "sources": 217.8,
-    "claim": 11303.9,
-    "done": 11303.9
+    "sources": 350.0,
+    "claim": 17320.2,
+    "done": 17320.3
    }
   },
   {
@@ -256,15 +256,15 @@
     "cache": "miss",
     "model": "grounded-occ",
     "tokens_in": 482,
-    "tokens_out": 334,
+    "tokens_out": 325,
     "cost_usd": 0.0,
-    "ms_first": 10288.7,
-    "ms_total": 10288.7
+    "ms_first": 12191.7,
+    "ms_total": 12191.8
    },
    "seen_ms": {
-    "sources": 193.3,
-    "claim": 10290.2,
-    "done": 10290.3
+    "sources": 354.1,
+    "claim": 12193.3,
+    "done": 12193.3
    }
   },
   {
@@ -278,15 +278,15 @@
     "cache": "miss",
     "model": "grounded-occ",
     "tokens_in": 530,
-    "tokens_out": 254,
+    "tokens_out": 281,
     "cost_usd": 0.0,
-    "ms_first": 8520.7,
-    "ms_total": 8520.8
+    "ms_first": 11692.5,
+    "ms_total": 11692.6
    },
    "seen_ms": {
-    "sources": 164.6,
-    "claim": 8522.1,
-    "done": 8522.1
+    "sources": 307.9,
+    "claim": 11694.2,
+    "done": 11694.3
    }
   },
   {
@@ -300,15 +300,15 @@
     "cache": "miss",
     "model": "grounded-occ",
     "tokens_in": 491,
-    "tokens_out": 232,
+    "tokens_out": 222,
     "cost_usd": 0.0,
-    "ms_first": 7746.4,
-    "ms_total": 7746.4
+    "ms_first": 9200.6,
+    "ms_total": 9200.7
    },
    "seen_ms": {
-    "sources": 175.1,
-    "claim": 7747.7,
-    "done": 7747.7
+    "sources": 357.5,
+    "claim": 9202.8,
+    "done": 9202.8
    }
   },
   {
@@ -322,15 +322,15 @@
     "cache": "miss",
     "model": "grounded-occ",
     "tokens_in": 581,
-    "tokens_out": 249,
+    "tokens_out": 269,
     "cost_usd": 0.0,
-    "ms_first": 8870.7,
-    "ms_total": 8870.7
+    "ms_first": 11338.8,
+    "ms_total": 11338.9
    },
    "seen_ms": {
-    "sources": 167.6,
-    "claim": 8873.2,
-    "done": 8873.3
+    "sources": 342.8,
+    "claim": 11340.4,
+    "done": 11340.5
    }
   },
   {
@@ -344,15 +344,15 @@
     "cache": "miss",
     "model": "grounded-occ",
     "tokens_in": 554,
-    "tokens_out": 265,
+    "tokens_out": 240,
     "cost_usd": 0.0,
-    "ms_first": 9007.0,
-    "ms_total": 9007.0
+    "ms_first": 10228.2,
+    "ms_total": 10228.2
    },
    "seen_ms": {
-    "sources": 165.6,
-    "claim": 9009.0,
-    "done": 9009.0
+    "sources": 363.1,
+    "claim": 10229.9,
+    "done": 10229.9
    }
   },
   {
@@ -366,15 +366,15 @@
     "cache": "miss",
     "model": "grounded-occ",
     "tokens_in": 715,
-    "tokens_out": 260,
+    "tokens_out": 226,
     "cost_usd": 0.0,
-    "ms_first": 10335.8,
-    "ms_total": 10335.9
+    "ms_first": 11432.4,
+    "ms_total": 11432.4
    },
    "seen_ms": {
-    "sources": 226.9,
-    "claim": 10337.4,
-    "done": 10337.5
+    "sources": 324.3,
+    "claim": 11433.9,
+    "done": 11434.0
    }
   },
   {
@@ -383,20 +383,20 @@
    "status": "answered",
    "reason": "",
    "right": true,
-   "answer": "If the applicant has been in the UK with a valid visa for at least 12 months and their employer can cover the costs during their first month in the UK.",
+   "answer": "When your employer can cover your costs during your first month in the UK",
    "usage": {
     "cache": "miss",
     "model": "grounded-occ",
     "tokens_in": 677,
-    "tokens_out": 311,
+    "tokens_out": 293,
     "cost_usd": 0.0,
-    "ms_first": 11481.5,
-    "ms_total": 11481.5
+    "ms_first": 13142.0,
+    "ms_total": 13142.0
    },
    "seen_ms": {
-    "sources": 179.4,
-    "claim": 11482.9,
-    "done": 11482.9
+    "sources": 338.0,
+    "claim": 13143.4,
+    "done": 13143.5
    }
   },
   {
@@ -410,15 +410,15 @@
     "cache": "miss",
     "model": "grounded-occ",
     "tokens_in": 488,
-    "tokens_out": 220,
+    "tokens_out": 239,
     "cost_usd": 0.0,
-    "ms_first": 7305.2,
-    "ms_total": 7305.3
+    "ms_first": 9952.9,
+    "ms_total": 9953.0
    },
    "seen_ms": {
-    "sources": 131.7,
-    "claim": 7306.7,
-    "done": 7306.7
+    "sources": 259.8,
+    "claim": 9954.4,
+    "done": 9954.5
    }
   },
   {
@@ -427,20 +427,20 @@
    "status": "answered",
    "reason": "",
    "right": true,
-   "answer": "20 hours",
+   "answer": "20",
    "usage": {
     "cache": "miss",
     "model": "grounded-occ",
     "tokens_in": 628,
-    "tokens_out": 229,
+    "tokens_out": 274,
     "cost_usd": 0.0,
-    "ms_first": 8836.5,
-    "ms_total": 8836.5
+    "ms_first": 12348.6,
+    "ms_total": 12348.6
    },
    "seen_ms": {
-    "sources": 203.4,
-    "claim": 8838.1,
-    "done": 8838.1
+    "sources": 381.8,
+    "claim": 12350.3,
+    "done": 12350.3
    }
   },
   {
@@ -448,21 +448,21 @@
    "answerable": true,
    "status": "answered",
    "reason": "",
-   "right": false,
-   "answer": "Yes",
+   "right": true,
+   "answer": "No, there is no limit.",
    "usage": {
     "cache": "miss",
     "model": "grounded-occ",
     "tokens_in": 552,
-    "tokens_out": 203,
+    "tokens_out": 243,
     "cost_usd": 0.0,
-    "ms_first": 7395.0,
-    "ms_total": 7395.0
+    "ms_first": 10409.6,
+    "ms_total": 10409.6
    },
    "seen_ms": {
-    "sources": 184.5,
-    "claim": 7396.4,
-    "done": 7396.4
+    "sources": 327.9,
+    "claim": 10411.0,
+    "done": 10411.1
    }
   },
   {
@@ -476,15 +476,15 @@
     "cache": "miss",
     "model": "grounded-occ",
     "tokens_in": 573,
-    "tokens_out": 248,
+    "tokens_out": 256,
     "cost_usd": 0.0,
-    "ms_first": 8928.1,
-    "ms_total": 8928.1
+    "ms_first": 10942.8,
+    "ms_total": 10942.9
    },
    "seen_ms": {
-    "sources": 156.4,
-    "claim": 8929.5,
-    "done": 8929.5
+    "sources": 299.0,
+    "claim": 10944.4,
+    "done": 10944.4
    }
   },
   {
@@ -493,41 +493,42 @@
    "status": "answered",
    "reason": "",
    "right": true,
-   "answer": "24 months",
+   "answer": "at least 24 months",
    "usage": {
     "cache": "miss",
     "model": "grounded-occ",
     "tokens_in": 505,
-    "tokens_out": 281,
+    "tokens_out": 305,
     "cost_usd": 0.0,
-    "ms_first": 9162.4,
-    "ms_total": 9162.4
+    "ms_first": 11748.7,
+    "ms_total": 11748.7
    },
    "seen_ms": {
-    "sources": 204.4,
-    "claim": 9164.0,
-    "done": 9164.0
+    "sources": 330.0,
+    "claim": 11750.3,
+    "done": 11750.4
    }
   },
   {
    "id": "q23",
    "answerable": true,
-   "status": "not_found",
-   "reason": "model_abstained",
+   "status": "answered",
+   "reason": "",
    "right": false,
-   "answer": "",
+   "answer": "At least £1,270",
    "usage": {
     "cache": "miss",
     "model": "grounded-occ",
     "tokens_in": 745,
-    "tokens_out": 427,
+    "tokens_out": 500,
     "cost_usd": 0.0,
-    "ms_first": null,
-    "ms_total": 15948.7
+    "ms_first": 21251.4,
+    "ms_total": 21251.5
    },
    "seen_ms": {
-    "sources": 250.6,
-    "done": 15950.2
+    "sources": 374.4,
+    "claim": 21253.0,
+    "done": 21253.0
    }
   },
   {
@@ -541,14 +542,14 @@
     "cache": "miss",
     "model": "grounded-occ",
     "tokens_in": 610,
-    "tokens_out": 305,
+    "tokens_out": 310,
     "cost_usd": 0.0,
     "ms_first": null,
-    "ms_total": 10984.8
+    "ms_total": 13043.0
    },
    "seen_ms": {
-    "sources": 179.9,
-    "done": 10986.2
+    "sources": 319.9,
+    "done": 13044.6
    }
   },
   {
@@ -562,15 +563,15 @@
     "cache": "miss",
     "model": "grounded-occ",
     "tokens_in": 658,
-    "tokens_out": 273,
+    "tokens_out": 244,
     "cost_usd": 0.0,
-    "ms_first": 10375.4,
-    "ms_total": 10375.5
+    "ms_first": 11582.4,
+    "ms_total": 11582.5
    },
    "seen_ms": {
-    "sources": 168.2,
-    "claim": 10377.0,
-    "done": 10377.1
+    "sources": 346.9,
+    "claim": 11584.0,
+    "done": 11584.0
    }
   },
   {
@@ -584,15 +585,15 @@
     "cache": "miss",
     "model": "grounded-occ",
     "tokens_in": 534,
-    "tokens_out": 199,
+    "tokens_out": 204,
     "cost_usd": 0.0,
-    "ms_first": 7350.9,
-    "ms_total": 7350.9
+    "ms_first": 9218.4,
+    "ms_total": 9218.5
    },
    "seen_ms": {
-    "sources": 199.6,
-    "claim": 7352.3,
-    "done": 7352.3
+    "sources": 353.2,
+    "claim": 9219.9,
+    "done": 9219.9
    }
   },
   {
@@ -600,21 +601,21 @@
    "answerable": true,
    "status": "answered",
    "reason": "",
-   "right": true,
-   "answer": "£31,300",
+   "right": false,
+   "answer": "The lower going rate for prison officers",
    "usage": {
     "cache": "miss",
     "model": "grounded-occ",
     "tokens_in": 651,
-    "tokens_out": 320,
+    "tokens_out": 282,
     "cost_usd": 0.0,
-    "ms_first": 11929.0,
-    "ms_total": 11929.0
+    "ms_first": 12997.7,
+    "ms_total": 12997.8
    },
    "seen_ms": {
-    "sources": 234.8,
-    "claim": 11930.4,
-    "done": 11930.5
+    "sources": 338.1,
+    "claim": 12999.3,
+    "done": 12999.3
    }
   },
   {
@@ -627,16 +628,16 @@
    "usage": {
     "cache": "miss",
     "model": "grounded-occ",
-    "tokens_in": 635,
-    "tokens_out": 222,
+    "tokens_in": 616,
+    "tokens_out": 259,
     "cost_usd": 0.0,
-    "ms_first": 8651.8,
-    "ms_total": 8651.8
+    "ms_first": 11805.1,
+    "ms_total": 11805.1
    },
    "seen_ms": {
-    "sources": 244.0,
-    "claim": 8653.2,
-    "done": 8653.2
+    "sources": 545.0,
+    "claim": 11806.8,
+    "done": 11806.9
    }
   },
   {
@@ -649,16 +650,16 @@
    "usage": {
     "cache": "miss",
     "model": "grounded-occ",
-    "tokens_in": 709,
-    "tokens_out": 221,
+    "tokens_in": 640,
+    "tokens_out": 294,
     "cost_usd": 0.0,
-    "ms_first": 9346.4,
-    "ms_total": 9346.4
+    "ms_first": 12941.1,
+    "ms_total": 12941.2
    },
    "seen_ms": {
-    "sources": 209.5,
-    "claim": 9347.8,
-    "done": 9347.9
+    "sources": 358.3,
+    "claim": 12942.7,
+    "done": 12942.7
    }
   },
   {
@@ -671,15 +672,15 @@
    "usage": {
     "cache": "miss",
     "model": "grounded-occ",
-    "tokens_in": 674,
-    "tokens_out": 404,
+    "tokens_in": 671,
+    "tokens_out": 450,
     "cost_usd": 0.0,
     "ms_first": null,
-    "ms_total": 14603.2
+    "ms_total": 18865.0
    },
    "seen_ms": {
-    "sources": 204.4,
-    "done": 14604.5
+    "sources": 402.3,
+    "done": 18866.6
    }
   },
   {
@@ -693,15 +694,15 @@
     "cache": "miss",
     "model": "grounded-occ",
     "tokens_in": 611,
-    "tokens_out": 208,
+    "tokens_out": 202,
     "cost_usd": 0.0,
-    "ms_first": 8025.0,
-    "ms_total": 8025.0
+    "ms_first": 10018.0,
+    "ms_total": 10018.1
    },
    "seen_ms": {
-    "sources": 184.9,
-    "claim": 8026.5,
-    "done": 8026.5
+    "sources": 372.5,
+    "claim": 10019.6,
+    "done": 10019.7
    }
   },
   {
@@ -715,15 +716,15 @@
     "cache": "miss",
     "model": "grounded-occ",
     "tokens_in": 533,
-    "tokens_out": 248,
+    "tokens_out": 281,
     "cost_usd": 0.0,
-    "ms_first": 8555.2,
-    "ms_total": 8555.3
+    "ms_first": 11808.6,
+    "ms_total": 11808.6
    },
    "seen_ms": {
-    "sources": 182.4,
-    "claim": 8556.9,
-    "done": 8557.0
+    "sources": 346.6,
+    "claim": 11810.1,
+    "done": 11810.2
    }
   },
   {
@@ -737,15 +738,15 @@
     "cache": "miss",
     "model": "grounded-occ",
     "tokens_in": 938,
-    "tokens_out": 396,
+    "tokens_out": 417,
     "cost_usd": 0.0,
-    "ms_first": 16975.0,
-    "ms_total": 16975.0
+    "ms_first": 21070.3,
+    "ms_total": 21070.3
    },
    "seen_ms": {
-    "sources": 259.9,
-    "claim": 16976.7,
-    "done": 16976.7
+    "sources": 491.8,
+    "claim": 21071.8,
+    "done": 21071.8
    }
   },
   {
@@ -759,58 +760,58 @@
     "cache": "miss",
     "model": "grounded-occ",
     "tokens_in": 1071,
-    "tokens_out": 554,
+    "tokens_out": 430,
     "cost_usd": 0.0,
-    "ms_first": 24814.5,
-    "ms_total": 24814.5
+    "ms_first": 24773.7,
+    "ms_total": 24773.7
    },
    "seen_ms": {
-    "sources": 280.3,
-    "claim": 24816.1,
-    "done": 24816.2
+    "sources": 445.4,
+    "claim": 24775.1,
+    "done": 24775.2
    }
   },
   {
    "id": "q35",
    "answerable": true,
-   "status": "answered",
-   "reason": "",
-   "right": true,
-   "answer": "€3.122,00",
-   "usage": {
-    "cache": "miss",
-    "model": "grounded-occ",
-    "tokens_in": 729,
-    "tokens_out": 357,
-    "cost_usd": 0.0,
-    "ms_first": 13896.1,
-    "ms_total": 13896.2
-   },
-   "seen_ms": {
-    "sources": 294.0,
-    "claim": 13897.6,
-    "done": 13897.7
-   }
-  },
-  {
-   "id": "q36",
-   "answerable": true,
    "status": "not_found",
-   "reason": "model_abstained",
+   "reason": "not_supported",
    "right": false,
    "answer": "",
    "usage": {
     "cache": "miss",
     "model": "grounded-occ",
-    "tokens_in": 915,
-    "tokens_out": 800,
+    "tokens_in": 729,
+    "tokens_out": 294,
     "cost_usd": 0.0,
     "ms_first": null,
-    "ms_total": 32000.5
+    "ms_total": 14701.2
    },
    "seen_ms": {
-    "sources": 246.4,
-    "done": 32001.9
+    "sources": 426.8,
+    "done": 14702.6
+   }
+  },
+  {
+   "id": "q36",
+   "answerable": true,
+   "status": "answered",
+   "reason": "",
+   "right": true,
+   "answer": "€4.754,00",
+   "usage": {
+    "cache": "miss",
+    "model": "grounded-occ",
+    "tokens_in": 915,
+    "tokens_out": 397,
+    "cost_usd": 0.0,
+    "ms_first": 19900.2,
+    "ms_total": 19900.2
+   },
+   "seen_ms": {
+    "sources": 416.3,
+    "claim": 19901.7,
+    "done": 19901.8
    }
   },
   {
@@ -824,15 +825,15 @@
     "cache": "miss",
     "model": "grounded-occ",
     "tokens_in": 634,
-    "tokens_out": 268,
+    "tokens_out": 282,
     "cost_usd": 0.0,
-    "ms_first": 10149.2,
-    "ms_total": 10149.2
+    "ms_first": 12441.2,
+    "ms_total": 12441.2
    },
    "seen_ms": {
-    "sources": 278.7,
-    "claim": 10150.7,
-    "done": 10150.7
+    "sources": 397.8,
+    "claim": 12442.8,
+    "done": 12442.9
    }
   },
   {
@@ -846,15 +847,15 @@
     "cache": "miss",
     "model": "grounded-occ",
     "tokens_in": 671,
-    "tokens_out": 227,
+    "tokens_out": 229,
     "cost_usd": 0.0,
-    "ms_first": 9246.8,
-    "ms_total": 9246.9
+    "ms_first": 11226.2,
+    "ms_total": 11226.2
    },
    "seen_ms": {
-    "sources": 218.0,
-    "claim": 9248.6,
-    "done": 9248.6
+    "sources": 449.2,
+    "claim": 11227.7,
+    "done": 11227.8
    }
   },
   {
@@ -868,35 +869,36 @@
     "cache": "miss",
     "model": "grounded-occ",
     "tokens_in": 617,
-    "tokens_out": 800,
+    "tokens_out": 683,
     "cost_usd": 0.0,
     "ms_first": null,
-    "ms_total": 27463.7
+    "ms_total": 26074.0
    },
    "seen_ms": {
-    "sources": 214.1,
-    "done": 27465.3
+    "sources": 407.8,
+    "done": 26075.5
    }
   },
   {
    "id": "q40",
    "answerable": true,
-   "status": "not_found",
-   "reason": "not_supported",
-   "right": false,
-   "answer": "",
+   "status": "answered",
+   "reason": "",
+   "right": true,
+   "answer": "€5.080,00",
    "usage": {
     "cache": "miss",
     "model": "grounded-occ",
     "tokens_in": 610,
-    "tokens_out": 245,
+    "tokens_out": 234,
     "cost_usd": 0.0,
-    "ms_first": null,
-    "ms_total": 9253.1
+    "ms_first": 10838.9,
+    "ms_total": 10838.9
    },
    "seen_ms": {
-    "sources": 185.4,
-    "done": 9254.6
+    "sources": 321.4,
+    "claim": 10840.5,
+    "done": 10840.5
    }
   },
   {
@@ -910,15 +912,15 @@
     "cache": "miss",
     "model": "grounded-occ",
     "tokens_in": 730,
-    "tokens_out": 257,
+    "tokens_out": 268,
     "cost_usd": 0.0,
-    "ms_first": 10752.8,
-    "ms_total": 10752.8
+    "ms_first": 13969.0,
+    "ms_total": 13969.1
    },
    "seen_ms": {
-    "sources": 215.3,
-    "claim": 10754.3,
-    "done": 10754.4
+    "sources": 394.1,
+    "claim": 13970.8,
+    "done": 13970.9
    }
   },
   {
@@ -932,15 +934,15 @@
     "cache": "miss",
     "model": "grounded-occ",
     "tokens_in": 820,
-    "tokens_out": 208,
+    "tokens_out": 264,
     "cost_usd": 0.0,
-    "ms_first": 10014.9,
-    "ms_total": 10014.9
+    "ms_first": 14951.7,
+    "ms_total": 14951.7
    },
    "seen_ms": {
-    "sources": 228.4,
-    "claim": 10016.4,
-    "done": 10016.5
+    "sources": 404.9,
+    "claim": 14953.5,
+    "done": 14953.5
    }
   },
   {
@@ -954,15 +956,15 @@
     "cache": "miss",
     "model": "grounded-occ",
     "tokens_in": 668,
-    "tokens_out": 264,
+    "tokens_out": 270,
     "cost_usd": 0.0,
-    "ms_first": 10416.9,
-    "ms_total": 10417.0
+    "ms_first": 13731.5,
+    "ms_total": 13731.6
    },
    "seen_ms": {
-    "sources": 283.3,
-    "claim": 10418.4,
-    "done": 10418.5
+    "sources": 455.2,
+    "claim": 13733.4,
+    "done": 13733.5
    }
   },
   {
@@ -975,16 +977,16 @@
    "usage": {
     "cache": "miss",
     "model": "grounded-occ",
-    "tokens_in": 749,
-    "tokens_out": 246,
+    "tokens_in": 807,
+    "tokens_out": 220,
     "cost_usd": 0.0,
-    "ms_first": 10635.3,
-    "ms_total": 10635.3
+    "ms_first": 13414.4,
+    "ms_total": 13414.4
    },
    "seen_ms": {
-    "sources": 205.6,
-    "claim": 10636.7,
-    "done": 10636.8
+    "sources": 393.0,
+    "claim": 13416.0,
+    "done": 13416.1
    }
   },
   {
@@ -998,15 +1000,15 @@
     "cache": "miss",
     "model": "grounded-occ",
     "tokens_in": 654,
-    "tokens_out": 262,
+    "tokens_out": 237,
     "cost_usd": 0.0,
-    "ms_first": 10117.6,
-    "ms_total": 10117.7
+    "ms_first": 11603.2,
+    "ms_total": 11603.2
    },
    "seen_ms": {
-    "sources": 199.6,
-    "claim": 10119.1,
-    "done": 10119.1
+    "sources": 371.4,
+    "claim": 11604.8,
+    "done": 11604.9
    }
   },
   {
@@ -1020,15 +1022,15 @@
     "cache": "miss",
     "model": "grounded-occ",
     "tokens_in": 626,
-    "tokens_out": 251,
+    "tokens_out": 242,
     "cost_usd": 0.0,
-    "ms_first": 9525.0,
-    "ms_total": 9525.0
+    "ms_first": 11861.4,
+    "ms_total": 11861.4
    },
    "seen_ms": {
-    "sources": 214.2,
-    "claim": 9526.7,
-    "done": 9526.7
+    "sources": 415.6,
+    "claim": 11863.1,
+    "done": 11863.1
    }
   },
   {
@@ -1041,16 +1043,16 @@
    "usage": {
     "cache": "miss",
     "model": "grounded-occ",
-    "tokens_in": 612,
-    "tokens_out": 246,
+    "tokens_in": 670,
+    "tokens_out": 237,
     "cost_usd": 0.0,
-    "ms_first": 9227.7,
-    "ms_total": 9227.8
+    "ms_first": 11927.6,
+    "ms_total": 11927.7
    },
    "seen_ms": {
-    "sources": 243.9,
-    "claim": 9229.2,
-    "done": 9229.2
+    "sources": 420.2,
+    "claim": 11929.3,
+    "done": 11929.4
    }
   },
   {
@@ -1064,15 +1066,15 @@
     "cache": "miss",
     "model": "grounded-occ",
     "tokens_in": 529,
-    "tokens_out": 219,
+    "tokens_out": 625,
     "cost_usd": 0.0,
-    "ms_first": 7945.4,
-    "ms_total": 7945.4
+    "ms_first": 23517.2,
+    "ms_total": 23517.3
    },
    "seen_ms": {
-    "sources": 286.7,
-    "claim": 7946.9,
-    "done": 7946.9
+    "sources": 365.0,
+    "claim": 23519.2,
+    "done": 23519.2
    }
   },
   {
@@ -1086,15 +1088,15 @@
     "cache": "miss",
     "model": "grounded-occ",
     "tokens_in": 687,
-    "tokens_out": 204,
+    "tokens_out": 243,
     "cost_usd": 0.0,
-    "ms_first": 8799.7,
-    "ms_total": 8799.7
+    "ms_first": 12433.0,
+    "ms_total": 12433.1
    },
    "seen_ms": {
-    "sources": 297.1,
-    "claim": 8801.1,
-    "done": 8801.2
+    "sources": 395.3,
+    "claim": 12434.5,
+    "done": 12434.6
    }
   },
   {
@@ -1107,16 +1109,16 @@
    "usage": {
     "cache": "miss",
     "model": "grounded-occ",
-    "tokens_in": 579,
-    "tokens_out": 203,
+    "tokens_in": 512,
+    "tokens_out": 207,
     "cost_usd": 0.0,
-    "ms_first": 7751.6,
-    "ms_total": 7751.6
+    "ms_first": 9327.4,
+    "ms_total": 9327.5
    },
    "seen_ms": {
-    "sources": 209.8,
-    "claim": 7753.1,
-    "done": 7753.1
+    "sources": 357.1,
+    "claim": 9329.0,
+    "done": 9329.1
    }
   },
   {
@@ -1130,15 +1132,15 @@
     "cache": "miss",
     "model": "grounded-occ",
     "tokens_in": 591,
-    "tokens_out": 219,
+    "tokens_out": 223,
     "cost_usd": 0.0,
-    "ms_first": 8342.4,
-    "ms_total": 8342.4
+    "ms_first": 10511.7,
+    "ms_total": 10511.8
    },
    "seen_ms": {
-    "sources": 182.4,
-    "claim": 8343.8,
-    "done": 8343.8
+    "sources": 312.9,
+    "claim": 10513.4,
+    "done": 10513.4
    }
   },
   {
@@ -1152,15 +1154,15 @@
     "cache": "miss",
     "model": "grounded-occ",
     "tokens_in": 673,
-    "tokens_out": 277,
+    "tokens_out": 273,
     "cost_usd": 0.0,
-    "ms_first": 10929.8,
-    "ms_total": 10929.8
+    "ms_first": 13282.9,
+    "ms_total": 13282.9
    },
    "seen_ms": {
-    "sources": 295.4,
-    "claim": 10931.2,
-    "done": 10931.3
+    "sources": 432.8,
+    "claim": 13284.5,
+    "done": 13284.5
    }
   },
   {
@@ -1174,15 +1176,15 @@
     "cache": "miss",
     "model": "grounded-occ",
     "tokens_in": 627,
-    "tokens_out": 232,
+    "tokens_out": 263,
     "cost_usd": 0.0,
-    "ms_first": 9239.8,
-    "ms_total": 9239.9
+    "ms_first": 12094.4,
+    "ms_total": 12094.4
    },
    "seen_ms": {
-    "sources": 248.4,
-    "claim": 9241.4,
-    "done": 9241.4
+    "sources": 355.1,
+    "claim": 12095.9,
+    "done": 12095.9
    }
   },
   {
@@ -1196,15 +1198,15 @@
     "cache": "miss",
     "model": "grounded-occ",
     "tokens_in": 619,
-    "tokens_out": 243,
+    "tokens_out": 237,
     "cost_usd": 0.0,
-    "ms_first": 9398.9,
-    "ms_total": 9398.9
+    "ms_first": 11425.2,
+    "ms_total": 11425.2
    },
    "seen_ms": {
-    "sources": 226.3,
-    "claim": 9400.5,
-    "done": 9400.5
+    "sources": 429.7,
+    "claim": 11426.7,
+    "done": 11426.8
    }
   },
   {
@@ -1218,15 +1220,15 @@
     "cache": "miss",
     "model": "grounded-occ",
     "tokens_in": 630,
-    "tokens_out": 300,
+    "tokens_out": 282,
     "cost_usd": 0.0,
-    "ms_first": 11260.5,
-    "ms_total": 11260.5
+    "ms_first": 12614.4,
+    "ms_total": 12614.4
    },
    "seen_ms": {
-    "sources": 230.2,
-    "claim": 11262.0,
-    "done": 11262.0
+    "sources": 289.9,
+    "claim": 12615.9,
+    "done": 12616.0
    }
   },
   {
@@ -1239,16 +1241,16 @@
    "usage": {
     "cache": "miss",
     "model": "grounded-occ",
-    "tokens_in": 777,
-    "tokens_out": 220,
+    "tokens_in": 729,
+    "tokens_out": 221,
     "cost_usd": 0.0,
-    "ms_first": 10205.8,
-    "ms_total": 10205.8
+    "ms_first": 11896.3,
+    "ms_total": 11896.4
    },
    "seen_ms": {
-    "sources": 231.9,
-    "claim": 10207.2,
-    "done": 10207.3
+    "sources": 392.3,
+    "claim": 11897.9,
+    "done": 11897.9
    }
   },
   {
@@ -1262,15 +1264,15 @@
     "cache": "miss",
     "model": "grounded-occ",
     "tokens_in": 825,
-    "tokens_out": 219,
+    "tokens_out": 211,
     "cost_usd": 0.0,
-    "ms_first": 10418.7,
-    "ms_total": 10418.8
+    "ms_first": 12918.6,
+    "ms_total": 12918.6
    },
    "seen_ms": {
-    "sources": 252.2,
-    "claim": 10420.2,
-    "done": 10420.3
+    "sources": 440.1,
+    "claim": 12920.1,
+    "done": 12920.1
    }
   },
   {
@@ -1278,21 +1280,21 @@
    "answerable": true,
    "status": "answered",
    "reason": "",
-   "right": true,
-   "answer": "5",
+   "right": false,
+   "answer": "3 years",
    "usage": {
     "cache": "miss",
     "model": "grounded-occ",
-    "tokens_in": 691,
-    "tokens_out": 282,
+    "tokens_in": 659,
+    "tokens_out": 314,
     "cost_usd": 0.0,
-    "ms_first": 11193.2,
-    "ms_total": 11193.2
+    "ms_first": 14210.9,
+    "ms_total": 14211.0
    },
    "seen_ms": {
-    "sources": 241.2,
-    "claim": 11194.6,
-    "done": 11194.7
+    "sources": 388.2,
+    "claim": 14212.6,
+    "done": 14212.7
    }
   },
   {
@@ -1305,15 +1307,15 @@
    "usage": {
     "cache": "miss",
     "model": "grounded-occ",
-    "tokens_in": 1021,
-    "tokens_out": 415,
+    "tokens_in": 1029,
+    "tokens_out": 409,
     "cost_usd": 0.0,
     "ms_first": null,
-    "ms_total": 18996.0
+    "ms_total": 22251.9
    },
    "seen_ms": {
-    "sources": 265.1,
-    "done": 18997.7
+    "sources": 387.3,
+    "done": 22253.6
    }
   },
   {
@@ -1330,11 +1332,11 @@
     "tokens_out": 0,
     "cost_usd": 0.0,
     "ms_first": null,
-    "ms_total": 241.9
+    "ms_total": 315.2
    },
    "seen_ms": {
-    "sources": 243.3,
-    "done": 243.3
+    "sources": 316.8,
+    "done": 316.9
    }
   },
   {
@@ -1347,15 +1349,15 @@
    "usage": {
     "cache": "miss",
     "model": "grounded-occ",
-    "tokens_in": 668,
-    "tokens_out": 372,
+    "tokens_in": 667,
+    "tokens_out": 491,
     "cost_usd": 0.0,
     "ms_first": null,
-    "ms_total": 13977.3
+    "ms_total": 21835.4
    },
    "seen_ms": {
-    "sources": 226.2,
-    "done": 13979.2
+    "sources": 293.5,
+    "done": 21837.0
    }
   },
   {
@@ -1369,14 +1371,14 @@
     "cache": "miss",
     "model": "grounded-occ",
     "tokens_in": 690,
-    "tokens_out": 348,
+    "tokens_out": 367,
     "cost_usd": 0.0,
     "ms_first": null,
-    "ms_total": 13199.0
+    "ms_total": 16035.9
    },
    "seen_ms": {
-    "sources": 232.2,
-    "done": 13200.7
+    "sources": 349.0,
+    "done": 16037.4
    }
   },
   {
@@ -1390,14 +1392,14 @@
     "cache": "miss",
     "model": "grounded-occ",
     "tokens_in": 637,
-    "tokens_out": 279,
+    "tokens_out": 366,
     "cost_usd": 0.0,
     "ms_first": null,
-    "ms_total": 10649.1
+    "ms_total": 15298.6
    },
    "seen_ms": {
-    "sources": 240.7,
-    "done": 10650.7
+    "sources": 358.7,
+    "done": 15300.2
    }
   },
   {
@@ -1411,14 +1413,14 @@
     "cache": "miss",
     "model": "grounded-occ",
     "tokens_in": 497,
-    "tokens_out": 351,
+    "tokens_out": 800,
     "cost_usd": 0.0,
     "ms_first": null,
-    "ms_total": 11360.4
+    "ms_total": 28312.3
    },
    "seen_ms": {
-    "sources": 236.2,
-    "done": 11361.8
+    "sources": 319.8,
+    "done": 28313.7
    }
   },
   {
@@ -1432,14 +1434,14 @@
     "cache": "miss",
     "model": "grounded-occ",
     "tokens_in": 762,
-    "tokens_out": 326,
+    "tokens_out": 404,
     "cost_usd": 0.0,
     "ms_first": null,
-    "ms_total": 13162.6
+    "ms_total": 18011.7
    },
    "seen_ms": {
-    "sources": 191.0,
-    "done": 13164.1
+    "sources": 359.1,
+    "done": 18013.3
    }
   },
   {
@@ -1453,14 +1455,14 @@
     "cache": "miss",
     "model": "grounded-occ",
     "tokens_in": 525,
-    "tokens_out": 261,
+    "tokens_out": 228,
     "cost_usd": 0.0,
     "ms_first": null,
-    "ms_total": 9000.2
+    "ms_total": 9975.9
    },
    "seen_ms": {
-    "sources": 163.8,
-    "done": 9001.7
+    "sources": 298.8,
+    "done": 9977.6
    }
   },
   {
@@ -1474,14 +1476,14 @@
     "cache": "miss",
     "model": "grounded-occ",
     "tokens_in": 963,
-    "tokens_out": 476,
+    "tokens_out": 528,
     "cost_usd": 0.0,
     "ms_first": null,
-    "ms_total": 20434.6
+    "ms_total": 26601.5
    },
    "seen_ms": {
-    "sources": 247.4,
-    "done": 20436.4
+    "sources": 460.9,
+    "done": 26603.1
    }
   },
   {
@@ -1495,14 +1497,14 @@
     "cache": "miss",
     "model": "grounded-occ",
     "tokens_in": 960,
-    "tokens_out": 544,
+    "tokens_out": 548,
     "cost_usd": 0.0,
     "ms_first": null,
-    "ms_total": 23145.4
+    "ms_total": 27714.6
    },
    "seen_ms": {
-    "sources": 253.2,
-    "done": 23146.9
+    "sources": 432.5,
+    "done": 27716.2
    }
   },
   {
@@ -1519,11 +1521,11 @@
     "tokens_out": 0,
     "cost_usd": 0.0,
     "ms_first": null,
-    "ms_total": 233.5
+    "ms_total": 461.7
    },
    "seen_ms": {
-    "sources": 234.8,
-    "done": 234.8
+    "sources": 463.4,
+    "done": 463.4
    }
   },
   {
@@ -1540,11 +1542,11 @@
     "tokens_out": 0,
     "cost_usd": 0.0,
     "ms_first": null,
-    "ms_total": 208.9
+    "ms_total": 358.5
    },
    "seen_ms": {
-    "sources": 210.4,
-    "done": 210.9
+    "sources": 360.2,
+    "done": 360.3
    }
   },
   {
@@ -1558,14 +1560,14 @@
     "cache": "miss",
     "model": "grounded-occ",
     "tokens_in": 897,
-    "tokens_out": 527,
+    "tokens_out": 465,
     "cost_usd": 0.0,
     "ms_first": null,
-    "ms_total": 21619.2
+    "ms_total": 23524.9
    },
    "seen_ms": {
-    "sources": 227.8,
-    "done": 21621.1
+    "sources": 408.4,
+    "done": 23526.8
    }
   },
   {
@@ -1578,15 +1580,15 @@
    "usage": {
     "cache": "miss",
     "model": "grounded-occ",
-    "tokens_in": 699,
-    "tokens_out": 380,
+    "tokens_in": 639,
+    "tokens_out": 349,
     "cost_usd": 0.0,
     "ms_first": null,
-    "ms_total": 14573.5
+    "ms_total": 15926.5
    },
    "seen_ms": {
-    "sources": 335.0,
-    "done": 14575.0
+    "sources": 406.4,
+    "done": 15928.3
    }
   },
   {
@@ -1603,11 +1605,11 @@
     "tokens_out": 0,
     "cost_usd": 0.0,
     "ms_first": null,
-    "ms_total": 177.8
+    "ms_total": 315.0
    },
    "seen_ms": {
-    "sources": 179.2,
-    "done": 179.3
+    "sources": 316.7,
+    "done": 316.8
    }
   },
   {
@@ -1621,14 +1623,14 @@
     "cache": "miss",
     "model": "grounded-occ",
     "tokens_in": 729,
-    "tokens_out": 268,
+    "tokens_out": 285,
     "cost_usd": 0.0,
     "ms_first": null,
-    "ms_total": 11221.6
+    "ms_total": 14217.4
    },
    "seen_ms": {
-    "sources": 217.5,
-    "done": 11223.3
+    "sources": 383.3,
+    "done": 14219.2
    }
   },
   {
@@ -1645,11 +1647,11 @@
     "tokens_out": 0,
     "cost_usd": 0.0,
     "ms_first": null,
-    "ms_total": 211.8
+    "ms_total": 382.3
    },
    "seen_ms": {
-    "sources": 213.2,
-    "done": 213.3
+    "sources": 384.0,
+    "done": 384.0
    }
   },
   {
@@ -1666,11 +1668,11 @@
     "tokens_out": 0,
     "cost_usd": 0.0,
     "ms_first": null,
-    "ms_total": 194.9
+    "ms_total": 367.0
    },
    "seen_ms": {
-    "sources": 196.7,
-    "done": 196.7
+    "sources": 368.9,
+    "done": 369.0
    }
   },
   {
@@ -1687,11 +1689,11 @@
     "tokens_out": 0,
     "cost_usd": 0.0,
     "ms_first": null,
-    "ms_total": 185.8
+    "ms_total": 324.9
    },
    "seen_ms": {
-    "sources": 187.3,
-    "done": 187.3
+    "sources": 326.7,
+    "done": 326.7
    }
   },
   {
@@ -1708,11 +1710,11 @@
     "tokens_out": 0,
     "cost_usd": 0.0,
     "ms_first": null,
-    "ms_total": 236.3
+    "ms_total": 377.5
    },
    "seen_ms": {
-    "sources": 237.8,
-    "done": 237.9
+    "sources": 379.2,
+    "done": 379.2
    }
   }
  ]

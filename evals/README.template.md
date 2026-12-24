@@ -61,7 +61,9 @@ in the documents and {{quality.summary.unanswerable}} without one, asked twice.
 | 95% are complete within | {{quality.summary.ms_complete.p95|s}} | {{quality.second_time.ms_complete.p95}} ms |
 | Tokens read and written, middle question | {{quality.summary.tokens_in_median}} + {{quality.summary.tokens_out_median}} | 0 |
 
-The list of sources is there after {{quality.summary.ms_sources.p50|s}}, the first checked sentence after
+The times depend on the machine: the same run on another GitHub machine took
+{{quality_earlier.summary.ms_complete.p50|s}} and {{quality_earlier.summary.ms_complete.p95|s}} instead of the first
+two numbers. The list of sources is there after {{quality.summary.ms_sources.p50|s}}, the first checked sentence after
 {{quality.summary.ms_first_sentence.p50|s}}. So streaming gains little with this model: it reasons first and then
 writes one short answer. The local model costs nothing per question; with a hosted one, enter its two prices
 (`PRICE_IN`, `PRICE_OUT`) and every trace and the dashboard show the cost.
@@ -74,16 +76,18 @@ writes one short answer. The local model costs nothing per question; with a host
 | Wrong | {{pieces_110.summary.wrong}} | {{quality.summary.wrong}} | {{pieces_440.summary.wrong}} | {{shuffled.summary.wrong}} |
 | Invented, of {{quality.summary.unanswerable}} without an answer | {{pieces_110.summary.invented}} | {{quality.summary.invented}} | {{pieces_440.summary.invented}} | {{shuffled.summary.invented}} |
 | Tokens read per question | {{pieces_110.summary.tokens_in_median}} | {{quality.summary.tokens_in_median}} | {{pieces_440.summary.tokens_in_median}} | {{shuffled.summary.tokens_in_median}} |
-| Half complete within | {{pieces_110.summary.ms_complete.p50|s}} | {{quality.summary.ms_complete.p50|s}} | {{pieces_440.summary.ms_complete.p50|s}} | {{shuffled.summary.ms_complete.p50|s}} |
 
-Smaller pieces give the same number of right answers and let the model finish sooner, because it reads less. On these
-numbers 110 is the better setting. I kept 220, because the thresholds of the source check were chosen with it and one
-test run is thin evidence for a change; `PIECE_WORDS=110` switches. The last column is a check on the measurement: with
-the passages of an unrelated question almost nothing may stay right.
+The three sizes answer about equally well. The model is not steady enough to say more: between two runs of the same
+setting {{two_runs.changed}} of {{two_runs.questions}} questions changed between right and not right, while the total of right answers was
+{{quality_earlier.summary.correct}} and {{quality.summary.correct}}. Smaller pieces do it with fewer tokens to read, so 110 is the first thing I would change. I kept 220, because the
+thresholds of the source check were chosen with it; `PIECE_WORDS=110` switches. Times are missing here on purpose: each
+column ran on its own machine, and the same setting took {{quality.summary.ms_complete.p50|s}} on one and
+{{quality_earlier.summary.ms_complete.p50|s}} on another. The last column is a check on the
+measurement: with the passages of an unrelated question almost nothing may stay right.
 
 **Quality gate.** On every change CI starts the containers, asks 26 of the questions and stops the change if fewer than
-17 of 20 are right or more than one answer is invented. The first run had 19 right; the small gap is there because the
-same model on another machine can tip over in a question or two. [Pull request 1](https://github.com/ozeripek84/Production-API-RAG/pull/1)
+17 of 20 are right or more than one answer is invented. The first run had 19 right; the gap is there because the
+same model can tip over in a few questions from one run to the next. [Pull request 1](https://github.com/ozeripek84/Production-API-RAG/pull/1)
 shows the gate at work: it removes the special prompt format of the local model, which looks like a clean-up. All unit
 tests passed; the gate found {{gate_demo.summary.correct}} of {{gate_demo.summary.answerable}} right and
 {{gate_demo.summary.invented}} invented, and [CI turned red]({{gate_demo.run}}).
@@ -129,7 +133,7 @@ ANTHROPIC_API_KEY=<your key>
 
 The tables were measured with `{{quality.summary.model}}`, which is OCC-RAG-0.6B with the settings in
 [Modelfile](Modelfile). `uv run python evals/quality.py` measures yours. The hosted ways are tested against a stand-in
-server; no hosted model was measured.
+server; no hosted model was measured. With a hosted model, `docker compose up --no-deps api` leaves the local one out.
 
 ## Design decisions, and what did not work
 

@@ -26,6 +26,9 @@ def render(template: str, results: dict) -> str:
 
 def main() -> None:
     results = {p.stem: json.loads(p.read_text(encoding="utf-8")) for p in RESULTS.glob("*.json")}
+    earlier = {row["id"]: row["right"] for row in results["quality_earlier"]["rows"]}
+    changed = sum(row["right"] != earlier[row["id"]] for row in results["quality"]["rows"])
+    results["two_runs"] = {"questions": len(earlier), "changed": changed}
     text = render(TEMPLATE.read_text(encoding="utf-8"), results)
     if "--check" not in sys.argv:
         README.write_text(text, encoding="utf-8")
